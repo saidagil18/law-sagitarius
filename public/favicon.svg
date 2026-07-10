@@ -1,0 +1,25 @@
+<svg width="32" height="32" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <rect width="32" height="32" rx="8" fill="url(#fav-bg-gradient)"/>
+  <path d="M16 25V6" stroke="url(#fav-gold-gradient)" stroke-width="2" stroke-linecap="round"/>
+  <path d="M12 10L16 6L20 10" stroke="url(#fav-gold-gradient)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M7 13.5L16 11.5L25 13.5" stroke="url(#fav-gold-gradient)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M7 13.5L4 21" stroke="url(#fav-gold-gradient)" stroke-width="1.25" stroke-linecap="round"/>
+  <path d="M7 13.5L10 21" stroke="url(#fav-gold-gradient)" stroke-width="1.25" stroke-linecap="round"/>
+  <path d="M3 21Q7 24 11 21" stroke="url(#fav-gold-gradient)" stroke-width="1.75" stroke-linecap="round"/>
+  <path d="M25 13.5L22 21" stroke="url(#fav-gold-gradient)" stroke-width="1.25" stroke-linecap="round"/>
+  <path d="M25 13.5L28 21" stroke="url(#fav-gold-gradient)" stroke-width="1.25" stroke-linecap="round"/>
+  <path d="M21 21Q25 24 29 21" stroke="url(#fav-gold-gradient)" stroke-width="1.75" stroke-linecap="round"/>
+  <path d="M12 25H20" stroke="url(#fav-gold-gradient)" stroke-width="1.5" stroke-linecap="round"/>
+  <path d="M10 26.5H22" stroke="url(#fav-gold-gradient)" stroke-width="1.5" stroke-linecap="round"/>
+  <defs>
+    <linearGradient id="fav-bg-gradient" x1="0" y1="0" x2="32" y2="32" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#0A1128"/>
+      <stop offset="1" stop-color="#1C2541"/>
+    </linearGradient>
+    <linearGradient id="fav-gold-gradient" x1="4" y1="6" x2="28" y2="26" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#F59E0B"/>
+      <stop offset="0.5" stop-color="#FDE047"/>
+      <stop offset="1" stop-color="#D97706"/>
+    </linearGradient>
+  </defs>
+</svg>

@@ -1,0 +1,308 @@
+---
+const practiceOptions = [
+  'Hukum Pidana',
+  'Hukum Perdata',
+  'Hukum Korporasi',
+  'Hukum Ketenagakerjaan',
+  'Hukum Keluarga',
+  'Lainnya',
+];
+---
+
+<form
+  class="contact-form"
+  name="contact"
+  method="POST"
+  action="/contact?success=true"
+  id="contact-form"
+  novalidate
+  aria-label="Formulir kontak Law Sagitarius"
+>
+  <!-- Row 1: Nama + Email -->
+  <div class="contact-form__row">
+    <div class="form-field">
+      <label for="contact-name" class="form-field__label">
+        Nama Lengkap <span class="form-field__required" aria-label="wajib diisi">*</span>
+      </label>
+      <div class="form-field__input-wrap">
+        <svg class="form-field__icon" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24" aria-hidden="true">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 6a3.75 3.75 0 11-7.5 0 3.75 3.75 0 017.5 0zM4.501 20.118a7.5 7.5 0 0114.998 0A17.933 17.933 0 0112 21.75c-2.676 0-5.216-.584-7.499-1.632z" />
+        </svg>
+        <input
+          type="text"
+          id="contact-name"
+          name="name"
+          class="form-field__input"
+          placeholder="Masukkan nama lengkap Anda"
+          required
+          autocomplete="name"
+          aria-required="true"
+        />
+      </div>
+    </div>
+
+    <div class="form-field">
+      <label for="contact-email" class="form-field__label">
+        Alamat Email <span class="form-field__required" aria-label="wajib diisi">*</span>
+      </label>
+      <div class="form-field__input-wrap">
+        <svg class="form-field__icon" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24" aria-hidden="true">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M21.75 6.75v10.5a2.25 2.25 0 01-2.25 2.25h-15a2.25 2.25 0 01-2.25-2.25V6.75m19.5 0A2.25 2.25 0 0019.5 4.5h-15a2.25 2.25 0 00-2.25 2.25m19.5 0v.243a2.25 2.25 0 01-1.07 1.916l-7.5 4.615a2.25 2.25 0 01-2.36 0L3.32 8.91a2.25 2.25 0 01-1.07-1.916V6.75" />
+        </svg>
+        <input
+          type="email"
+          id="contact-email"
+          name="email"
+          class="form-field__input"
+          placeholder="email@contoh.com"
+          required
+          autocomplete="email"
+          aria-required="true"
+        />
+      </div>
+    </div>
+  </div>
+
+  <!-- Row 2: Telepon + Bidang Hukum -->
+  <div class="contact-form__row">
+    <div class="form-field">
+      <label for="contact-phone" class="form-field__label">Nomor Telepon</label>
+      <div class="form-field__input-wrap">
+        <svg class="form-field__icon" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24" aria-hidden="true">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M2.25 6.75c0 8.284 6.716 15 15 15h2.25a2.25 2.25 0 002.25-2.25v-1.372c0-.516-.351-.966-.852-1.091l-4.423-1.106c-.44-.11-.902.055-1.173.417l-.97 1.293c-.282.376-.769.542-1.21.38a12.035 12.035 0 01-7.143-7.143c-.162-.441.004-.928.38-1.21l1.293-.97c.363-.271.527-.734.417-1.173L6.963 3.102a1.125 1.125 0 00-1.091-.852H4.5A2.25 2.25 0 002.25 4.5v2.25z" />
+        </svg>
+        <input
+          type="tel"
+          id="contact-phone"
+          name="phone"
+          class="form-field__input"
+          placeholder="+62 8xx xxxx xxxx"
+          autocomplete="tel"
+        />
+      </div>
+    </div>
+
+    <div class="form-field">
+      <label for="contact-area" class="form-field__label">
+        Bidang Hukum <span class="form-field__required" aria-label="wajib diisi">*</span>
+      </label>
+      <div class="form-field__input-wrap form-field__input-wrap--select">
+        <svg class="form-field__icon" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24" aria-hidden="true">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v17.25m0 0c-1.472 0-2.882.265-4.185.75M12 20.25c1.472 0 2.882.265 4.185.75M18.75 4.97A48.416 48.416 0 0012 4.5c-2.291 0-4.545.16-6.75.47m13.5 0c1.01.143 2.01.317 3 .52m-3-.52l2.62 10.726c.122.499-.106 1.028-.589 1.202a5.988 5.988 0 01-2.031.352 5.988 5.988 0 01-2.031-.352c-.483-.174-.711-.703-.59-1.202L18.75 4.97zm-16.5.52c.99-.203 1.99-.377 3-.52m0 0l2.62 10.726c.122.499-.106 1.028-.589 1.202a5.989 5.989 0 01-2.031.352 5.989 5.989 0 01-2.031-.352c-.483-.174-.711-.703-.59-1.202L5.25 4.97z" />
+        </svg>
+        <select
+          id="contact-area"
+          name="practice_area"
+          class="form-field__input form-field__select"
+          required
+          aria-required="true"
+        >
+          <option value="" disabled selected>Pilih bidang hukum...</option>
+          {practiceOptions.map(option => (
+            <option value={option}>{option}</option>
+          ))}
+        </select>
+        <svg class="form-field__chevron" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 8.25l-7.5 7.5-7.5-7.5" />
+        </svg>
+      </div>
+    </div>
+  </div>
+
+  <!-- Message -->
+  <div class="form-field">
+    <label for="contact-message" class="form-field__label">
+      Deskripsi Singkat <span class="form-field__required" aria-label="wajib diisi">*</span>
+    </label>
+    <div class="form-field__input-wrap form-field__input-wrap--textarea">
+      <svg class="form-field__icon form-field__icon--top" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24" aria-hidden="true">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M7.5 8.25h9m-9 3H12m-9.75 1.51c0 1.6 1.123 2.994 2.707 3.227 1.129.166 2.27.293 3.423.379.35.026.67.21.865.501L12 21l2.755-4.133a1.14 1.14 0 01.865-.501 48.172 48.172 0 003.423-.379c1.584-.233 2.707-1.626 2.707-3.228V6.741c0-1.602-1.123-2.995-2.707-3.228A48.394 48.394 0 0012 3c-2.392 0-4.744.175-7.043.513C3.373 3.746 2.25 5.14 2.25 6.741v6.018z" />
+      </svg>
+      <textarea
+        id="contact-message"
+        name="message"
+        class="form-field__input form-field__textarea"
+        placeholder="Ceritakan secara singkat perkara atau pertanyaan hukum yang ingin Anda konsultasikan..."
+        rows="5"
+        required
+        aria-required="true"
+      ></textarea>
+    </div>
+  </div>
+
+  <!-- Privacy note -->
+  <p class="contact-form__privacy">
+    <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24" aria-hidden="true">
+      <path stroke-linecap="round" stroke-linejoin="round" d="M16.5 10.5V6.75a4.5 4.5 0 10-9 0v3.75m-.75 11.25h10.5a2.25 2.25 0 002.25-2.25v-6.75a2.25 2.25 0 00-2.25-2.25H6.75a2.25 2.25 0 00-2.25 2.25v6.75a2.25 2.25 0 002.25 2.25z" />
+    </svg>
+    Semua informasi yang Anda berikan dijaga kerahasiaannya. Kami tidak akan membagikan data Anda kepada pihak ketiga.
+  </p>
+
+  <!-- Submit -->
+  <button type="submit" class="contact-form__submit" id="contact-submit-button" aria-label="Kirim pesan konsultasi">
+    <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+      <path stroke-linecap="round" stroke-linejoin="round" d="M6 12L3.269 3.126A59.768 59.768 0 0121.485 12 59.77 59.77 0 013.27 20.876L5.999 12zm0 0h7.5" />
+    </svg>
+    Kirim Pesan
+  </button>
+</form>
+
+<style>
+  .contact-form {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-5);
+  }
+
+  .contact-form__row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: var(--space-5);
+  }
+
+  /* Form Field */
+  .form-field {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2);
+  }
+
+  .form-field__label {
+    font-size: var(--font-size-sm);
+    font-weight: 600;
+    color: var(--color-text);
+  }
+
+  .form-field__required {
+    color: var(--color-accent);
+    margin-left: 2px;
+  }
+
+  .form-field__input-wrap {
+    position: relative;
+    display: flex;
+    align-items: center;
+  }
+
+  .form-field__icon {
+    position: absolute;
+    left: 14px;
+    color: var(--color-text-light);
+    pointer-events: none;
+    z-index: 1;
+    flex-shrink: 0;
+  }
+
+  .form-field__icon--top {
+    top: 14px;
+    align-self: flex-start;
+  }
+
+  .form-field__input {
+    width: 100%;
+    padding: 0.75rem 1rem 0.75rem 2.75rem;
+    font-size: var(--font-size-sm);
+    color: var(--color-text);
+    background: var(--color-surface);
+    border: 1.5px solid var(--color-border);
+    border-radius: var(--radius-md);
+    outline: none;
+    transition: border-color var(--transition-fast), box-shadow var(--transition-fast);
+    appearance: none;
+    -webkit-appearance: none;
+  }
+
+  .form-field__input::placeholder {
+    color: var(--color-text-light);
+  }
+
+  .form-field__input:focus {
+    border-color: var(--color-accent);
+    box-shadow: 0 0 0 3px rgba(124, 58, 237, 0.12);
+  }
+
+  .form-field__input:hover:not(:focus) {
+    border-color: var(--color-accent-light);
+  }
+
+  /* Select */
+  .form-field__input-wrap--select {
+    position: relative;
+  }
+
+  .form-field__select {
+    cursor: pointer;
+    padding-right: 2.5rem;
+  }
+
+  .form-field__chevron {
+    position: absolute;
+    right: 12px;
+    color: var(--color-text-muted);
+    pointer-events: none;
+    flex-shrink: 0;
+  }
+
+  /* Textarea */
+  .form-field__input-wrap--textarea {
+    align-items: flex-start;
+  }
+
+  .form-field__textarea {
+    resize: vertical;
+    min-height: 120px;
+    padding-top: 0.75rem;
+    line-height: var(--leading-relaxed);
+  }
+
+  /* Privacy */
+  .contact-form__privacy {
+    display: flex;
+    align-items: flex-start;
+    gap: var(--space-2);
+    font-size: var(--font-size-xs);
+    color: var(--color-text-light);
+    line-height: var(--leading-relaxed);
+  }
+
+  .contact-form__privacy svg {
+    flex-shrink: 0;
+    margin-top: 1px;
+  }
+
+  /* Submit */
+  .contact-form__submit {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--space-2);
+    width: 100%;
+    padding: 1rem;
+    font-size: var(--font-size-base);
+    font-weight: 700;
+    color: #F9FAFB;
+    background: var(--gradient-card);
+    border: none;
+    border-radius: var(--radius-md);
+    cursor: pointer;
+    transition: all var(--transition-normal);
+    box-shadow: 0 4px 20px rgba(124, 58, 237, 0.35);
+    letter-spacing: 0.01em;
+  }
+
+  .contact-form__submit:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 32px rgba(124, 58, 237, 0.5);
+  }
+
+  .contact-form__submit:active {
+    transform: translateY(0);
+  }
+
+  /* Responsive */
+  @media (max-width: 600px) {
+    .contact-form__row {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

@@ -1,0 +1,618 @@
+---
+import MainLayout from '../layouts/MainLayout.astro';
+import Button from '../components/Button.astro';
+
+const visiMisi = {
+  visi: '"Menjadi firma hukum terkemuka di Majalengka yang adaptif, tepercaya, dan progresif; menghadirkan solusi hukum yang presisi guna mewujudkan kepastian hukum dan perlindungan hak yang berkeadilan bagi masyarakat serta dunia usaha."',
+  misi: [
+    'Memberikan Solusi Hukum yang Presisi: Menangani setiap perkara dan kebutuhan hukum klien secara cermat, transparan, dan tepat sasaran demi hasil yang optimal.',
+    'Mendorong Pertumbuhan Ekonomi Lokal: Mendampingi para pelaku usaha dan UMKM di Majalengka agar memiliki fondasi hukum yang kuat dalam mengembangkan bisnisnya.',
+    'Mengedepankan Edukasi Preventif: Membantu klien meminimalisasi risiko hukum melalui konsultasi sejak dini dan penyusunan dokumen hukum yang solid.',
+    'Menjunjung Tinggi Integritas dan Profesionalisme: Menjalankan profesi hukum dengan memegang teguh kode etik, kerahasiaan klien, dan kejujuran tanpa kompromi.',
+  ],
+};
+
+const milestones = [
+  { year: '2009', title: 'Berdiri', desc: 'Law Sagitarius resmi didirikan dengan semangat ketepatan target dan keadilan.' },
+  { year: '2013', title: 'Ekspansi Tim', desc: 'Bergabungnya tim pengacara berpengalaman di bidang korporasi dan ketenagakerjaan.' },
+  { year: '2017', title: '250+ Perkara', desc: 'Mencapai tonggak 250 perkara berhasil ditangani dengan tingkat kepuasan klien tinggi.' },
+  { year: '2021', title: 'Kantor Baru', desc: 'Pindah ke kantor baru di Jl. Sudirman untuk melayani klien korporasi skala nasional.' },
+  { year: '2025', title: '500+ Perkara', desc: 'Merayakan 500+ perkara dengan tim 8 pengacara spesialis dan reputasi nasional.' },
+];
+---
+
+<MainLayout
+  title="Tentang Kami"
+  description="Mengenal Law Sagitarius lebih dekat. Sejarah, visi, misi, dan komitmen kami dalam menghadirkan layanan hukum profesional yang berintegritas di Majalengka."
+>
+  <!-- Page Hero -->
+  <section class="page-hero" aria-labelledby="about-hero-heading">
+    <div class="page-hero__bg" aria-hidden="true">
+      <div class="page-hero__orb"></div>
+    </div>
+    <div class="container">
+      <nav class="breadcrumb" aria-label="Breadcrumb">
+        <a href="/" class="breadcrumb__link">Beranda</a>
+        <span class="breadcrumb__sep" aria-hidden="true">/</span>
+        <span class="breadcrumb__current" aria-current="page">Tentang Kami</span>
+      </nav>
+      <div class="page-hero__content">
+        <div class="section-label page-hero__label">
+          <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M2.25 12l8.954-8.955c.44-.439 1.152-.439 1.591 0L21.75 12M4.5 9.75v10.125c0 .621.504 1.125 1.125 1.125H9.75v-4.875c0-.621.504-1.125 1.125-1.125h2.25c.621 0 1.125.504 1.125 1.125V21h4.125c.621 0 1.125-.504 1.125-1.125V9.75M8.25 21h8.25" />
+          </svg>
+          Tentang Law Sagitarius
+        </div>
+        <h1 id="about-hero-heading">Hukum yang <span class="gradient-text">Manusiawi</span>,<br/>Keadilan yang Nyata.</h1>
+        <p>Lebih dari sekadar firma hukum — kami adalah mitra strategis yang mendampingi Anda di setiap keputusan penting.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Narasi Utama -->
+  <section class="section narrative-section" aria-labelledby="narrative-heading">
+    <div class="container">
+      <div class="narrative-grid">
+        <!-- Text -->
+        <div class="narrative-text">
+          <h2 id="narrative-heading" class="narrative-heading">
+            Sejarah Singkat <span class="gradient-text">Law Sagitarius.</span>
+          </h2>
+          <div class="narrative-body">
+            <p class="narrative-dropcap">
+              Law Sagitarius didirikan di Kabupaten Majalengka sebagai respons terhadap meningkatnya kebutuhan masyarakat dan sektor bisnis lokal akan kepastian hukum yang berintegritas. Terinspirasi dari filosofi zodiak Sagitarius—yang disimbolkan oleh sang pemanah—firma hukum ini lahir dengan membawa semangat ketepatan target, visi masa depan yang luas, serta kejujuran dalam menegakkan keadilan.
+            </p>
+            <p>
+              Sejak awal berdiri, Law Sagitarius berkomitmen untuk mematahkan stigma bahwa hukum itu kaku dan sulit dijangkau. Berakar di Majalengka yang kini tengah berkembang pesat sebagai salah satu pusat ekonomi baru di Jawa Barat (seiring hadirnya infrastruktur nasional seperti BIJB Kertajati), Law Sagitarius hadir untuk mengawal perkembangan tersebut.
+            </p>
+            <p>
+              Kami mendampingi masyarakat, pelaku UMKM, hingga korporasi dalam menghadapi dinamika hukum, baik dalam lingkup preventif (pencegahan risiko) maupun penyelesaian sengketa.
+            </p>
+          </div>
+        </div>
+
+        <!-- Sidebar visual -->
+        <div class="narrative-sidebar" aria-hidden="true">
+          <div class="narrative-quote">
+            <svg width="40" height="40" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <rect width="40" height="40" rx="12" fill="url(#quote-grad)"/>
+              <path d="M12 28V20c0-4.418 3.582-8 8-8v3c-2.761 0-5 2.239-5 5v1h5v7H12zm11 0V20c0-4.418 3.582-8 8-8v3c-2.761 0-5 2.239-5 5v1h5v7H23z" fill="#000000"/>
+              <defs>
+                <linearGradient id="quote-grad" x1="0" y1="0" x2="40" y2="40">
+                  <stop stop-color="#3730A3"/>
+                  <stop offset="1" stop-color="#7C3AED"/>
+                </linearGradient>
+              </defs>
+            </svg>
+            <blockquote class="narrative-quote__text">
+              "Keadilan bukan hanya tujuan akhir — ini adalah perjalanan yang kami tempuh bersama klien, langkah demi langkah."
+            </blockquote>
+            <cite class="narrative-quote__author">— Said Agil, S.H., M.H.<br/><span>Managing Partner</span></cite>
+          </div>
+
+          <!-- Mini stats -->
+          <div class="narrative-mini-stats">
+            <div class="narrative-mini-stat">
+              <span class="narrative-mini-stat__num">2009</span>
+              <span class="narrative-mini-stat__label">Tahun Berdiri</span>
+            </div>
+            <div class="narrative-mini-stat">
+              <span class="narrative-mini-stat__num">8</span>
+              <span class="narrative-mini-stat__label">Pengacara Ahli</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Visi & Misi -->
+  <section class="section section--muted visi-misi" aria-labelledby="visimisi-heading">
+    <div class="container">
+      <div class="section-heading text-center">
+        <div class="section-label">Arah & Tujuan</div>
+        <h2 id="visimisi-heading">Visi & <span class="gradient-text">Misi</span> Kami</h2>
+        <div class="divider center" aria-hidden="true"></div>
+      </div>
+
+      <div class="visi-misi__grid">
+        <!-- Visi -->
+        <div class="visi-card">
+          <div class="visi-card__icon" aria-hidden="true">
+            <svg width="28" height="28" fill="none" stroke="#F9FAFB" stroke-width="1.5" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M2.036 12.322a1.012 1.012 0 010-.639C3.423 7.51 7.36 4.5 12 4.5c4.638 0 8.573 3.007 9.963 7.178.07.207.07.431 0 .639C20.577 16.49 16.64 19.5 12 19.5c-4.638 0-8.573-3.007-9.963-7.178z" />
+              <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+            </svg>
+          </div>
+          <h3 class="visi-card__title">Visi</h3>
+          <p class="visi-card__text">{visiMisi.visi}</p>
+        </div>
+
+        <!-- Misi -->
+        <div class="misi-card">
+          <div class="misi-card__icon" aria-hidden="true">
+            <svg width="28" height="28" fill="none" stroke="#F9FAFB" stroke-width="1.5" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M3.75 12h16.5m-16.5 3.75h16.5M3.75 19.5h16.5M5.625 4.5h12.75a1.875 1.875 0 010 3.75H5.625a1.875 1.875 0 010-3.75z" />
+            </svg>
+          </div>
+          <h3 class="misi-card__title">Misi</h3>
+          <ul class="misi-card__list" role="list">
+            {visiMisi.misi.map((item, i) => (
+              <li class="misi-card__item" role="listitem">
+                <span class="misi-card__num" aria-hidden="true">0{i+1}</span>
+                <span>{item}</span>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Timeline -->
+  <section class="section timeline-section" aria-labelledby="timeline-heading">
+    <div class="container">
+      <div class="section-heading text-center">
+        <div class="section-label">Perjalanan Kami</div>
+        <h2 id="timeline-heading">Tonggak <span class="gradient-text">Sejarah</span></h2>
+        <div class="divider center" aria-hidden="true"></div>
+      </div>
+
+      <ol class="timeline" aria-label="Timeline perjalanan Law Sagitarius">
+        {milestones.map((m, i) => (
+          <li class:list={['timeline__item', { 'timeline__item--right': i % 2 !== 0 }]}>
+            <div class="timeline__content">
+              <span class="timeline__year">{m.year}</span>
+              <h3 class="timeline__title">{m.title}</h3>
+              <p class="timeline__desc">{m.desc}</p>
+            </div>
+            <div class="timeline__dot" aria-hidden="true">
+              <div class="timeline__dot-inner"></div>
+            </div>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="about-cta section--muted" aria-labelledby="about-cta-heading">
+    <div class="container">
+      <div class="about-cta__inner">
+        <h2 id="about-cta-heading">Mulai Perjalanan Hukum Anda Bersama Kami</h2>
+        <p>Kami siap menjadi mitra hukum yang dapat Anda percaya. Hubungi kami hari ini.</p>
+        <div class="about-cta__buttons">
+          <Button href="/contact" variant="primary" size="lg" id="about-cta-contact-button">
+            Konsultasi AI
+          </Button>
+          <Button href="/team" variant="outline" size="lg" id="about-cta-team-button">
+            Kenali Tim Kami
+          </Button>
+        </div>
+      </div>
+    </div>
+  </section>
+</MainLayout>
+
+<style>
+  /* Page Hero */
+  .page-hero {
+    position: relative;
+    background: var(--gradient-main);
+    padding-top: 120px;
+    padding-bottom: var(--space-20);
+    overflow: hidden;
+  }
+
+  .page-hero__bg {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+  }
+
+  .page-hero__orb {
+    position: absolute;
+    width: 600px;
+    height: 600px;
+    background: radial-gradient(circle, rgba(167, 139, 250, 0.3) 0%, transparent 70%);
+    top: -200px;
+    right: -100px;
+  }
+
+  .breadcrumb {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+    font-size: var(--font-size-sm);
+    margin-bottom: var(--space-8);
+    position: relative;
+  }
+
+  .breadcrumb__link {
+    color: rgba(255,255,255,0.6);
+    text-decoration: none;
+    transition: color var(--transition-fast);
+  }
+
+  .breadcrumb__link:hover {
+    color: #F9FAFB;
+  }
+
+  .breadcrumb__sep {
+    color: rgba(255,255,255,0.3);
+  }
+
+  .breadcrumb__current {
+    color: rgba(255,255,255,0.9);
+  }
+
+  .page-hero__content {
+    position: relative;
+    max-width: 700px;
+  }
+
+  .page-hero__label {
+    color: rgba(255,255,255,0.9);
+    background: rgba(255,255,255,0.15);
+    border: 1px solid rgba(255,255,255,0.2);
+    margin-bottom: var(--space-6);
+  }
+
+  .page-hero__content h1 {
+    color: #F9FAFB;
+    margin-bottom: var(--space-5);
+    font-size: clamp(2rem, 4vw, 3.5rem);
+  }
+
+  .page-hero__content p {
+    color: rgba(255,255,255,0.75);
+    font-size: var(--font-size-lg);
+  }
+
+  /* Narrative */
+  .narrative-section {
+    background: var(--color-surface);
+  }
+
+  .narrative-grid {
+    display: grid;
+    grid-template-columns: 3fr 2fr;
+    gap: var(--space-16);
+    align-items: start;
+  }
+
+  .narrative-heading {
+    font-size: clamp(1.5rem, 3vw, 2.25rem);
+    margin-bottom: var(--space-8);
+    line-height: 1.2;
+  }
+
+  .narrative-body {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-5);
+  }
+
+  .narrative-body p {
+    font-size: var(--font-size-base);
+    line-height: var(--leading-relaxed);
+    color: var(--color-text-muted);
+  }
+
+  .narrative-dropcap::first-letter {
+    float: left;
+    font-size: 4rem;
+    font-weight: 800;
+    line-height: 0.8;
+    margin-right: 0.1em;
+    margin-top: 0.05em;
+    background: var(--gradient-text);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+
+  /* Quote sidebar */
+  .narrative-quote {
+    background: var(--gradient-subtle);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-xl);
+    padding: var(--space-8);
+    margin-bottom: var(--space-6);
+  }
+
+  .narrative-quote__text {
+    font-style: italic;
+    font-size: var(--font-size-base);
+    color: var(--color-text);
+    line-height: var(--leading-relaxed);
+    margin-top: var(--space-4);
+    margin-bottom: var(--space-4);
+  }
+
+  .narrative-quote__author {
+    font-size: var(--font-size-sm);
+    font-weight: 700;
+    color: #F9FAFB;
+    font-style: normal;
+  }
+
+  .narrative-quote__author span {
+    font-weight: 400;
+    color: var(--color-text-muted);
+  }
+
+  .narrative-mini-stats {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: var(--space-4);
+  }
+
+  .narrative-mini-stat {
+    background: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-lg);
+    padding: var(--space-5);
+    text-align: center;
+  }
+
+  .narrative-mini-stat__num {
+    display: block;
+    font-size: var(--font-size-3xl);
+    font-weight: 800;
+    background: var(--gradient-text);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    letter-spacing: -0.03em;
+  }
+
+  .narrative-mini-stat__label {
+    font-size: var(--font-size-xs);
+    color: var(--color-text-muted);
+    font-weight: 500;
+  }
+
+  /* Visi Misi */
+  .visi-misi__grid {
+    display: grid;
+    grid-template-columns: 1fr 1.5fr;
+    gap: var(--space-8);
+    margin-top: var(--space-12);
+    align-items: start;
+  }
+
+  .visi-card {
+    background: var(--gradient-main);
+    border-radius: var(--radius-xl);
+    padding: var(--space-10);
+    color: #F9FAFB;
+  }
+
+  .visi-card__icon {
+    width: 56px;
+    height: 56px;
+    background: rgba(255,255,255,0.15);
+    border-radius: var(--radius-md);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: var(--space-5);
+  }
+
+  .visi-card__title {
+    font-size: var(--font-size-2xl);
+    font-weight: 700;
+    color: #F9FAFB;
+    margin-bottom: var(--space-4);
+  }
+
+  .visi-card__text {
+    color: rgba(255,255,255,0.8);
+    line-height: var(--leading-relaxed);
+    font-size: var(--font-size-base);
+  }
+
+  .misi-card {
+    background: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-xl);
+    padding: var(--space-10);
+  }
+
+  .misi-card__icon {
+    width: 56px;
+    height: 56px;
+    background: var(--gradient-card);
+    border-radius: var(--radius-md);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: var(--space-5);
+  }
+
+  .misi-card__title {
+    font-size: var(--font-size-2xl);
+    font-weight: 700;
+    color: var(--color-text);
+    margin-bottom: var(--space-6);
+  }
+
+  .misi-card__list {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-4);
+  }
+
+  .misi-card__item {
+    display: flex;
+    gap: var(--space-4);
+    align-items: flex-start;
+    font-size: var(--font-size-sm);
+    color: var(--color-text-muted);
+    line-height: var(--leading-relaxed);
+  }
+
+  .misi-card__num {
+    font-size: var(--font-size-xs);
+    font-weight: 800;
+    color: var(--color-accent);
+    background: var(--color-accent-soft);
+    padding: 2px 8px;
+    border-radius: var(--radius-full);
+    flex-shrink: 0;
+    margin-top: 2px;
+  }
+
+  /* Timeline */
+  .timeline-section {
+    background: var(--color-surface);
+    overflow: hidden;
+  }
+
+  .timeline {
+    position: relative;
+    max-width: 800px;
+    margin: var(--space-12) auto 0;
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-8);
+    list-style: none;
+  }
+
+  .timeline::before {
+    content: '';
+    position: absolute;
+    left: 50%;
+    top: 0;
+    bottom: 0;
+    width: 2px;
+    background: linear-gradient(to bottom, var(--color-primary), var(--color-accent));
+    transform: translateX(-50%);
+    opacity: 0.3;
+  }
+
+  .timeline__item {
+    display: flex;
+    align-items: center;
+    gap: var(--space-6);
+    padding-right: calc(50% + var(--space-8));
+  }
+
+  .timeline__item--right {
+    flex-direction: row-reverse;
+    padding-right: 0;
+    padding-left: calc(50% + var(--space-8));
+  }
+
+  .timeline__content {
+    background: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-xl);
+    padding: var(--space-6) var(--space-8);
+    flex: 1;
+    transition: box-shadow var(--transition-normal), border-color var(--transition-normal);
+  }
+
+  .timeline__content:hover {
+    box-shadow: var(--shadow-lg);
+    border-color: var(--color-accent-light);
+  }
+
+  .timeline__year {
+    font-size: var(--font-size-xs);
+    font-weight: 800;
+    color: var(--color-accent);
+    background: var(--color-accent-soft);
+    padding: var(--space-1) var(--space-3);
+    border-radius: var(--radius-full);
+    display: inline-block;
+    margin-bottom: var(--space-2);
+    letter-spacing: 0.05em;
+  }
+
+  .timeline__title {
+    font-size: var(--font-size-lg);
+    font-weight: 700;
+    color: var(--color-text);
+    margin-bottom: var(--space-2);
+  }
+
+  .timeline__desc {
+    font-size: var(--font-size-sm);
+    color: var(--color-text-muted);
+    line-height: var(--leading-relaxed);
+  }
+
+  .timeline__dot {
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 16px;
+    height: 16px;
+    flex-shrink: 0;
+  }
+
+  .timeline__item {
+    position: relative;
+  }
+
+  .timeline__dot-inner {
+    width: 16px;
+    height: 16px;
+    border-radius: 50%;
+    background: var(--gradient-card);
+    border: 3px solid var(--color-surface);
+    box-shadow: 0 0 0 2px var(--color-accent);
+  }
+
+  /* About CTA */
+  .about-cta {
+    padding-block: var(--space-24);
+  }
+
+  .about-cta__inner {
+    text-align: center;
+    max-width: 600px;
+    margin-inline: auto;
+  }
+
+  .about-cta__inner h2 {
+    font-size: clamp(1.5rem, 3vw, 2.25rem);
+    margin-bottom: var(--space-4);
+  }
+
+  .about-cta__inner p {
+    margin-bottom: var(--space-8);
+    font-size: var(--font-size-lg);
+  }
+
+  .about-cta__buttons {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--space-4);
+    flex-wrap: wrap;
+  }
+
+  /* Responsive */
+  @media (max-width: 1024px) {
+    .narrative-grid {
+      grid-template-columns: 1fr;
+    }
+
+    .visi-misi__grid {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  @media (max-width: 768px) {
+    .timeline::before { display: none; }
+    .timeline__item,
+    .timeline__item--right {
+      padding: 0;
+      flex-direction: column;
+    }
+    .timeline__dot { display: none; }
+  }
+</style>

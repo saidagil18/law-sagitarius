@@ -1,0 +1,368 @@
+---
+import MainLayout from '../layouts/MainLayout.astro';
+import PracticeAreaCard from '../components/PracticeAreaCard.astro';
+import Button from '../components/Button.astro';
+import { practiceAreas } from '../data/practiceAreas';
+import { teamMembers } from '../data/team';
+---
+
+<MainLayout
+  title="Layanan & Keahlian Hukum Kami"
+  description="Law Sagitarius melayani 5 bidang hukum utama: Hukum Pidana, Perdata, Korporasi, Ketenagakerjaan, dan Keluarga. Ditangani oleh pengacara berpengalaman dan berdedikasi."
+>
+  <!-- Page Hero -->
+  <section class="page-hero" aria-labelledby="practice-hero-heading">
+    <div class="page-hero__bg" aria-hidden="true"></div>
+    <div class="container">
+      <nav class="breadcrumb" aria-label="Breadcrumb">
+        <a href="/" class="breadcrumb__link">Beranda</a>
+        <span class="breadcrumb__sep" aria-hidden="true">/</span>
+        <span class="breadcrumb__current" aria-current="page">Layanan & Keahlian Hukum Kami</span>
+      </nav>
+      <div class="page-hero__content">
+        <div class="section-label page-hero__label">
+          <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v17.25m0 0c-1.472 0-2.882.265-4.185.75M12 20.25c1.472 0 2.882.265 4.185.75M18.75 4.97A48.416 48.416 0 0012 4.5c-2.291 0-4.545.16-6.75.47m13.5 0c1.01.143 2.01.317 3 .52m-3-.52l2.62 10.726c.122.499-.106 1.028-.589 1.202a5.988 5.988 0 01-2.031.352 5.988 5.988 0 01-2.031-.352c-.483-.174-.711-.703-.59-1.202L18.75 4.97zm-16.5.52c.99-.203 1.99-.377 3-.52m0 0l2.62 10.726c.122.499-.106 1.028-.589 1.202a5.989 5.989 0 01-2.031.352 5.989 5.989 0 01-2.031-.352c-.483-.174-.711-.703-.59-1.202L5.25 4.97z" />
+          </svg>
+          Bidang Hukum
+        </div>
+        <h1 id="practice-hero-heading">Layanan & Keahlian <br /><span class="gradient-text">Hukum Kami</span></h1>
+        <p>Law Sagitarius hadir sebagai mitra hukum tepercaya di Majalengka dengan menyediakan layanan hukum yang komprehensif dan terintegrasi. Kami memahami bahwa setiap dinamika hukum memerlukan pendekatan yang spesifik. Oleh karena itu, setiap bidang keahlian kami ditangani oleh tim praktisi hukum yang berdedikasi, responsif, dan senantiasa mengutamakan kepentingan terbaik klien.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Practice Areas Grid -->
+  <section class="section practice-section" aria-labelledby="practice-grid-heading">
+    <div class="container">
+      <h2 id="practice-grid-heading" class="sr-only">Daftar bidang hukum Law Sagitarius</h2>
+
+      <!-- Quick nav pills -->
+      <nav class="practice-nav" aria-label="Navigasi cepat bidang hukum">
+        {practiceAreas.map(area => (
+          <a href={`#${area.id}`} class="practice-nav__pill" id={`nav-pill-${area.id}`}>
+            <svg width="14" height="14" fill="none" stroke={area.color} stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+              <Fragment set:html={area.icon} />
+            </svg>
+            {area.title}
+          </a>
+        ))}
+      </nav>
+
+      <!-- Cards grid -->
+      <div class="practice-grid" role="list">
+        {practiceAreas.map(area => {
+          const areaTeam = teamMembers.filter(m => m.practiceAreaId === area.id);
+          return (
+            <div id={area.id} role="listitem">
+              <PracticeAreaCard area={area} />
+              {areaTeam.length > 0 && (
+                <div class="area-team">
+                  <p class="area-team__label">Tim Pengacara:</p>
+                  <div class="area-team__list">
+                    {areaTeam.map(member => (
+                      <a href="/team" class="area-team__member" title={member.name} aria-label={member.name}>
+                        <div class="area-team__avatar" style={`background: linear-gradient(135deg, ${member.gradientFrom}, ${member.gradientTo})`}>
+                          {member.initials}
+                        </div>
+                        <span class="area-team__name">{member.name}</span>
+                      </a>
+                    ))}
+                  </div>
+                </div>
+              )}
+            </div>
+          );
+        })}
+      </div>
+    </div>
+  </section>
+
+  <!-- Why Us banner -->
+  <section class="section section--muted why-us" aria-labelledby="why-us-heading">
+    <div class="container">
+      <div class="why-us__inner">
+        <div class="why-us__content">
+          <div class="section-label">Mengapa Memilih Kami?</div>
+          <h2 id="why-us-heading">Pendampingan Hukum yang <span class="gradient-text">Lebih dari Sekadar Jasa</span></h2>
+          <div class="divider" aria-hidden="true"></div>
+          <div class="why-us__points" role="list">
+            {[
+              'Tim pengacara berspesialisasi dengan pengalaman lintas bidang hukum',
+              'Pendekatan strategis berbasis analisis mendalam dan riset hukum terkini',
+              'Komunikasi transparan dan pembaruan perkara secara berkala',
+              'Kerahasiaan klien dijamin penuh sesuai kode etik profesi',
+              'Tarif yang kompetitif dan konsultasi awal tanpa biaya',
+            ].map(point => (
+              <div class="why-us__point" role="listitem">
+                <div class="why-us__check" aria-hidden="true">
+                  <svg width="14" height="14" fill="none" stroke="#F9FAFB" stroke-width="2.5" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.75l6 6 9-13.5" />
+                  </svg>
+                </div>
+                <span>{point}</span>
+              </div>
+            ))}
+          </div>
+          <Button href="/contact" variant="primary" size="lg" id="practice-cta-button" class="why-us__cta">
+            Mulai Konsultasi AI
+          </Button>
+        </div>
+
+        <!-- Visual -->
+        <div class="why-us__visual" aria-hidden="true">
+          <div class="why-us__visual-card why-us__visual-card--main">
+            <div class="why-us__visual-icon">
+              <svg width="40" height="40" fill="none" stroke="#F9FAFB" stroke-width="1.5" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75m-3-7.036A11.959 11.959 0 013.598 6 11.955 11.955 0 003 10c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.31-.21-2.571-.598-3.751h-.152c-3.196 0-6.1-1.248-8.25-3.285z" />
+              </svg>
+            </div>
+            <p class="why-us__visual-title">Terpercaya</p>
+            <p class="why-us__visual-sub">15+ Tahun Pengalaman</p>
+          </div>
+          <div class="why-us__visual-card why-us__visual-card--sm why-us__visual-card--tl">
+            <span class="why-us__visual-num">500+</span>
+            <span class="why-us__visual-label">Perkara</span>
+          </div>
+          <div class="why-us__visual-card why-us__visual-card--sm why-us__visual-card--br">
+            <span class="why-us__visual-num">98%</span>
+            <span class="why-us__visual-label">Kepuasan</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</MainLayout>
+
+<style>
+  /* Page Hero (reusable pattern) */
+  .page-hero {
+    position: relative;
+    background: var(--gradient-main);
+    padding-top: 120px;
+    padding-bottom: var(--space-20);
+    overflow: hidden;
+  }
+
+  .page-hero__bg {
+    position: absolute;
+    inset: 0;
+    background-image:
+      linear-gradient(rgba(255,255,255,0.03) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255,255,255,0.03) 1px, transparent 1px);
+    background-size: 60px 60px;
+  }
+
+  .breadcrumb {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+    font-size: var(--font-size-sm);
+    margin-bottom: var(--space-8);
+    position: relative;
+  }
+
+  .breadcrumb__link { color: rgba(255,255,255,0.6); text-decoration: none; transition: color var(--transition-fast); }
+  .breadcrumb__link:hover { color: #F9FAFB; }
+  .breadcrumb__sep { color: rgba(255,255,255,0.3); }
+  .breadcrumb__current { color: rgba(255,255,255,0.9); }
+
+  .page-hero__content {
+    position: relative;
+    max-width: 700px;
+  }
+
+  .page-hero__label {
+    color: rgba(255,255,255,0.9);
+    background: rgba(255,255,255,0.15);
+    border: 1px solid rgba(255,255,255,0.2);
+    margin-bottom: var(--space-6);
+  }
+
+  .page-hero__content h1 {
+    color: #F9FAFB;
+    margin-bottom: var(--space-5);
+    font-size: clamp(2rem, 4vw, 3.5rem);
+  }
+
+  .page-hero__content p {
+    color: rgba(255,255,255,0.75);
+    font-size: var(--font-size-lg);
+    max-width: 600px;
+  }
+
+  /* Practice Section */
+  .practice-section { background: var(--color-surface); }
+
+  .practice-nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-3);
+    margin-bottom: var(--space-10);
+  }
+
+  .practice-nav__pill {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-2);
+    font-size: var(--font-size-sm);
+    font-weight: 500;
+    color: var(--color-text-muted);
+    background: var(--color-surface-muted);
+    padding: var(--space-2) var(--space-4);
+    border-radius: var(--radius-full);
+    border: 1px solid var(--color-border);
+    text-decoration: none;
+    transition: all var(--transition-fast);
+  }
+
+  .practice-nav__pill:hover {
+    background: var(--color-accent-soft);
+    color: var(--color-primary);
+    border-color: var(--color-accent-light);
+  }
+
+  .practice-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 340px), 1fr));
+    gap: var(--space-6);
+  }
+
+  /* Why Us */
+  .why-us__inner {
+    display: grid;
+    grid-template-columns: 1.5fr 1fr;
+    gap: var(--space-16);
+    align-items: center;
+  }
+
+  .why-us__content .section-label {
+    margin-bottom: var(--space-4);
+  }
+
+  .why-us__points {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-4);
+    margin: var(--space-6) 0 var(--space-8);
+  }
+
+  .why-us__point {
+    display: flex;
+    align-items: flex-start;
+    gap: var(--space-3);
+    font-size: var(--font-size-sm);
+    color: var(--color-text-muted);
+    line-height: var(--leading-relaxed);
+  }
+
+  .why-us__check {
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    background: var(--gradient-card);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    margin-top: 1px;
+  }
+
+  /* Why Us Visual */
+  .why-us__visual {
+    position: relative;
+    height: 360px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .why-us__visual-card {
+    background: var(--gradient-main);
+    border-radius: var(--radius-xl);
+    color: #F9FAFB;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    box-shadow: var(--shadow-colored);
+  }
+
+  .why-us__visual-card--main {
+    width: 180px;
+    height: 180px;
+    gap: var(--space-3);
+    z-index: 2;
+  }
+
+  .why-us__visual-title {
+    font-weight: 700;
+    font-size: var(--font-size-lg);
+    color: #F9FAFB;
+  }
+
+  .why-us__visual-sub {
+    font-size: var(--font-size-xs);
+    color: rgba(255,255,255,0.7);
+  }
+
+  .why-us__visual-card--sm {
+    width: 100px;
+    height: 100px;
+    position: absolute;
+    gap: var(--space-1);
+  }
+
+  .why-us__visual-card--tl {
+    top: 20px;
+    left: 20px;
+    background: linear-gradient(135deg, #4F46E5, #7C3AED);
+    animation: float 5s ease-in-out infinite;
+  }
+
+  .why-us__visual-card--br {
+    bottom: 20px;
+    right: 20px;
+    background: linear-gradient(135deg, #7C3AED, #A78BFA);
+    animation: float 6s ease-in-out infinite;
+    animation-delay: 0.5s;
+  }
+
+  .why-us__visual-num {
+    font-size: var(--font-size-2xl);
+    font-weight: 800;
+    color: #F9FAFB;
+    letter-spacing: -0.02em;
+  }
+
+  .why-us__visual-label {
+    font-size: var(--font-size-xs);
+    color: rgba(255,255,255,0.7);
+  }
+
+  .sr-only {
+    position: absolute;
+    width: 1px; height: 1px;
+    padding: 0; margin: -1px;
+    overflow: hidden;
+    clip: rect(0,0,0,0);
+    white-space: nowrap;
+    border-width: 0;
+  }
+
+  @media (max-width: 1024px) {
+    .why-us__inner {
+      grid-template-columns: 1fr;
+    }
+    .why-us__visual {
+      display: none;
+    }
+  }
+
+  @media (max-width: 600px) {
+    .practice-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

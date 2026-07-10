@@ -1,0 +1,214 @@
+---
+import type { PracticeArea } from '../data/practiceAreas';
+
+export interface Props {
+  area: PracticeArea;
+  compact?: boolean;
+}
+
+const { area, compact = false } = Astro.props;
+---
+
+<article
+  class:list={['practice-card card', { 'practice-card--compact': compact }]}
+  aria-labelledby={`practice-${area.id}-title`}
+>
+  <div class="practice-card__header">
+    <div class="icon-wrap practice-card__icon" aria-hidden="true">
+      <svg width="24" height="24" fill="none" stroke={area.color} stroke-width="1.75" viewBox="0 0 24 24" aria-hidden="true">
+        <Fragment set:html={area.icon} />
+      </svg>
+    </div>
+    <div class="practice-card__dot" style={`background: ${area.color}`} aria-hidden="true"></div>
+  </div>
+
+  <h3 class="practice-card__title" id={`practice-${area.id}-title`}>{area.title}</h3>
+  
+  {compact ? (
+    <div class="practice-card__desc">
+      <div set:html={area.description}></div>
+    </div>
+    <a
+      href={`/practice-areas#${area.id}`}
+      class="practice-card__link"
+      aria-label={`Pelajari lebih lanjut tentang ${area.title}`}
+    >
+      <span>Pelajari Lebih</span>
+      <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3" />
+      </svg>
+    </a>
+  ) : (
+    <div class="practice-card__expandable">
+      <div class="practice-card__desc practice-card__desc--hidden" id={`desc-${area.id}`}>
+        <div set:html={area.description}></div>
+      </div>
+      <button class="practice-card__toggle-btn" aria-expanded="false" aria-controls={`desc-${area.id}`}>
+        <span class="toggle-text">Pelajari Lebih Lanjut</span>
+        <svg class="toggle-icon" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 8.25l-7.5 7.5-7.5-7.5" />
+        </svg>
+      </button>
+    </div>
+  )}
+
+  <!-- Color accent -->
+  <div class="practice-card__glow" style={`--glow-color: ${area.color}`} aria-hidden="true"></div>
+</article>
+
+<style>
+  .practice-card {
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-3);
+    cursor: default;
+  }
+
+  .practice-card__header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: var(--space-2);
+  }
+
+  .practice-card__dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    opacity: 0.6;
+    transition: opacity var(--transition-normal), transform var(--transition-normal);
+  }
+
+  .practice-card:hover .practice-card__dot {
+    opacity: 1;
+    transform: scale(1.5);
+  }
+
+  .practice-card__icon {
+    transition: background var(--transition-normal);
+  }
+
+  .practice-card:hover .practice-card__icon {
+    background: var(--gradient-card);
+  }
+
+  .practice-card:hover .practice-card__icon svg {
+    stroke: #F9FAFB !important;
+  }
+
+  .practice-card__title {
+    font-size: var(--font-size-xl);
+    font-weight: 700;
+    color: var(--color-text);
+    transition: color var(--transition-fast);
+  }
+
+  .practice-card:hover .practice-card__title {
+    color: var(--color-accent-light);
+  }
+
+  .practice-card__desc {
+    font-size: var(--font-size-sm);
+    color: var(--color-text-muted);
+    line-height: var(--leading-relaxed);
+    flex: 1;
+  }
+
+  .practice-card__desc--hidden {
+    display: none;
+  }
+
+  .practice-card--compact .practice-card__desc {
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+
+  .practice-card__link, .practice-card__toggle-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-2);
+    font-size: var(--font-size-sm);
+    font-weight: 600;
+    color: var(--color-text-muted);
+    background: transparent;
+    border: none;
+    text-decoration: none;
+    padding-top: var(--space-3);
+    margin-top: auto;
+    cursor: pointer;
+    font-family: inherit;
+    transition: color var(--transition-normal);
+  }
+
+  .practice-card:hover .practice-card__link, 
+  .practice-card:hover .practice-card__toggle-btn {
+    color: var(--color-accent-light);
+  }
+
+  .practice-card__toggle-btn[aria-expanded="true"] .toggle-icon {
+    transform: rotate(180deg);
+  }
+
+  /* Glow effect on hover */
+  .practice-card__glow {
+    position: absolute;
+    bottom: -60px;
+    right: -60px;
+    width: 120px;
+    height: 120px;
+    border-radius: 50%;
+    background: var(--glow-color, var(--color-accent));
+    opacity: 0;
+    filter: blur(40px);
+    transition: opacity var(--transition-slow), transform var(--transition-slow);
+    pointer-events: none;
+  }
+
+  .practice-card:hover .practice-card__glow {
+    opacity: 0.12;
+    transform: scale(1.5);
+  }
+</style>
+
+<script>
+  function setupToggles() {
+    const toggleBtns = document.querySelectorAll('.practice-card__toggle-btn');
+    toggleBtns.forEach(btn => {
+      // Hilangkan event listener lama jika ada (untuk mencegah duplicate)
+      btn.replaceWith(btn.cloneNode(true));
+    });
+    
+    // Bind event listener baru
+    document.querySelectorAll('.practice-card__toggle-btn').forEach(btn => {
+      btn.addEventListener('click', (e) => {
+        const targetId = btn.getAttribute('aria-controls');
+        if (!targetId) return;
+        
+        const targetContent = document.getElementById(targetId);
+        if (!targetContent) return;
+
+        const isExpanded = btn.getAttribute('aria-expanded') === 'true';
+        const textSpan = btn.querySelector('.toggle-text');
+        
+        if (isExpanded) {
+          btn.setAttribute('aria-expanded', 'false');
+          if(textSpan) textSpan.textContent = 'Pelajari Lebih Lanjut';
+          targetContent.classList.add('practice-card__desc--hidden');
+        } else {
+          btn.setAttribute('aria-expanded', 'true');
+          if(textSpan) textSpan.textContent = 'Tutup Detail';
+          targetContent.classList.remove('practice-card__desc--hidden');
+        }
+      });
+    });
+  }
+
+  // Support untuk view transitions di Astro
+  document.addEventListener('astro:page-load', setupToggles);
+  // Jalankan saat script dimuat pertama kali
+  setupToggles();
+</script>

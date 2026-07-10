@@ -1,0 +1,297 @@
+---
+const faqs = [
+  {
+    id: 'faq-1',
+    question: 'Apakah konsultasi pertama benar-benar gratis?',
+    answer: 'Ya, Law Sagitarius menyediakan konsultasi awal secara gratis — baik melalui sistem Konsultasi AI di website maupun pertemuan langsung pertama kali di kantor kami. Kami percaya setiap orang berhak mendapat akses informasi hukum dasar tanpa hambatan finansial. Konsultasi lanjutan dan penanganan perkara resmi akan dibahas biayanya secara transparan sesuai kompleksitas kasus.',
+  },
+  {
+    id: 'faq-2',
+    question: 'Bagaimana cara mengatur jadwal pertemuan dengan pengacara?',
+    answer: 'Anda dapat mengatur jadwal pertemuan dengan beberapa cara: (1) Mengisi formulir Konsultasi di halaman "Konsultasi AI" website ini, (2) Menghubungi kami melalui WhatsApp di nomor yang tersedia, atau (3) Menelepon langsung nomor operasional kami di +62 896 0324 1748. Tim kami akan merespons dan mengkonfirmasi jadwal dalam 1×24 jam kerja. Pertemuan dapat dilakukan secara langsung di Kantor Utama kami di Majalengka, maupun secara online via video call.',
+  },
+  {
+    id: 'faq-3',
+    question: 'Dokumen apa saja yang harus saya siapkan sebelum berkonsultasi?',
+    answer: 'Dokumen yang perlu disiapkan bergantung pada jenis perkara. Secara umum, siapkan: Kartu Tanda Penduduk (KTP), kronologi tertulis singkat tentang permasalahan hukum Anda, dokumen pendukung yang relevan (kontrak, surat, bukti komunikasi, dsb.), serta fotokopi identitas pihak lain yang terlibat (jika ada). Tim kami akan memberikan daftar dokumen spesifik setelah mengetahui jenis kasus Anda.',
+  },
+  {
+    id: 'faq-4',
+    question: 'Apakah Law Sagitarius menjamin kerahasiaan informasi saya?',
+    answer: 'Kerahasiaan klien adalah hal yang tidak dapat dikompromikan. Seluruh informasi, dokumen, dan komunikasi antara klien dan Law Sagitarius dilindungi oleh prinsip kerahasiaan advokat-klien (attorney-client privilege) sesuai Undang-Undang No. 18 Tahun 2003 tentang Advokat. Kami tidak akan mengungkapkan informasi apapun kepada pihak ketiga tanpa persetujuan tertulis dari klien.',
+  },
+  {
+    id: 'faq-5',
+    question: 'Berapa lama proses penanganan perkara biasanya berlangsung?',
+    answer: 'Durasi penanganan perkara sangat bervariasi tergantung jenis dan kompleksitasnya. Sebagai gambaran: Konsultasi dan pembuatan dokumen hukum (1-7 hari kerja), Mediasi dan negosiasi (2-8 minggu), Perkara pengadilan tingkat pertama (3-12 bulan), Banding dan Kasasi (6-24 bulan tambahan). Tim kami akan memberikan estimasi waktu yang realistis setelah menganalisis kasus Anda secara menyeluruh.',
+  },
+  {
+    id: 'faq-6',
+    question: 'Apakah Law Sagitarius menangani kasus di luar Majalengka?',
+    answer: 'Ya. Meskipun Kantor Utama kami berkedudukan di Majalengka, kami menangani perkara di seluruh wilayah Indonesia. Untuk kasus di daerah yang jauh, kami dapat berkoordinasi dengan kuasa hukum mitra terpercaya kami di berbagai kota, atau menanganinya secara online untuk aspek konsultasi dan penyusunan dokumen.',
+  },
+  {
+    id: 'faq-7',
+    question: 'Apa yang dimaksud dengan Konsultasi AI di website ini?',
+    answer: 'Konsultasi AI adalah fitur asisten kecerdasan buatan yang kami sediakan untuk membantu Anda mendapatkan panduan informasi hukum awal secara cepat dan mudah — tersedia 24/7. AI kami dapat membantu menjelaskan hak-hak dasar hukum, memberikan referensi regulasi yang relevan, dan memandu langkah awal yang perlu dipertimbangkan. Penting untuk dipahami bahwa AI ini bersifat informatif dan bukan pengganti nasihat hukum resmi dari advokat berlisensi.',
+  },
+];
+---
+
+<section class="faq-section section" id="faq" aria-labelledby="faq-heading">
+  <div class="container">
+    <div class="faq-layout">
+
+      <!-- Left: Header -->
+      <div class="faq-header">
+        <div class="section-label">
+          <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M9.879 7.519c1.171-1.025 3.071-1.025 4.242 0 1.172 1.025 1.172 2.687 0 3.712-.203.179-.43.326-.67.442-.745.361-1.45.999-1.45 1.827v.75M21 12a9 9 0 11-18 0 9 9 0 0118 0zm-9 5.25h.008v.008H12v-.008z"/>
+          </svg>
+          Pertanyaan Umum
+        </div>
+        <h2 id="faq-heading">Pertanyaan yang <span class="gradient-text">Sering Diajukan</span></h2>
+        <div class="divider" aria-hidden="true"></div>
+        <p>Temukan jawaban atas pertanyaan umum seputar layanan hukum Law Sagitarius. Tidak menemukan jawaban yang Anda cari?</p>
+        <a href="/contact" class="faq-contact-link" id="faq-contact-link">
+          <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M8.625 9.75a.375.375 0 11-.75 0 .375.375 0 01.75 0zm0 0H8.25m4.125 0a.375.375 0 11-.75 0 .375.375 0 01.75 0zm0 0H12m4.125 0a.375.375 0 11-.75 0 .375.375 0 01.75 0zm0 0h-.375m-13.5 3.01c0 1.6 1.123 2.994 2.707 3.227 1.087.16 2.185.283 3.293.369V21l4.184-4.183a1.14 1.14 0 01.778-.332 48.294 48.294 0 005.83-.498c1.585-.233 2.708-1.626 2.708-3.228V6.741c0-1.602-1.123-2.995-2.707-3.228A48.394 48.394 0 0012 3c-2.392 0-4.744.175-7.043.513C3.373 3.746 2.25 5.14 2.25 6.741v6.018z"/>
+          </svg>
+          Tanya Langsung ke Kami
+        </a>
+      </div>
+
+      <!-- Right: Accordion -->
+      <div class="faq-accordion" role="list">
+        {faqs.map((faq, idx) => (
+          <div class="faq-item" role="listitem" id={faq.id}>
+            <button
+              class="faq-item__btn"
+              aria-expanded="false"
+              aria-controls={`${faq.id}-answer`}
+              id={`${faq.id}-btn`}
+            >
+              <span class="faq-item__num" aria-hidden="true">{String(idx + 1).padStart(2, '0')}</span>
+              <span class="faq-item__question">{faq.question}</span>
+              <span class="faq-item__icon" aria-hidden="true">
+                <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 8.25l-7.5 7.5-7.5-7.5"/>
+                </svg>
+              </span>
+            </button>
+            <div
+              class="faq-item__answer"
+              id={`${faq.id}-answer`}
+              role="region"
+              aria-labelledby={`${faq.id}-btn`}
+            >
+              <div class="faq-item__answer-inner">
+                <p>{faq.answer}</p>
+              </div>
+            </div>
+          </div>
+        ))}
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<script>
+  function setupFAQ() {
+    const btns = document.querySelectorAll('.faq-item__btn');
+    btns.forEach(btn => {
+      // Clone to remove duplicate listeners
+      const newBtn = btn.cloneNode(true) as HTMLElement;
+      btn.parentNode?.replaceChild(newBtn, btn);
+    });
+
+    document.querySelectorAll('.faq-item__btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const isExpanded = btn.getAttribute('aria-expanded') === 'true';
+        const answerId = btn.getAttribute('aria-controls');
+        const answer = answerId ? document.getElementById(answerId) : null;
+        const item = btn.closest('.faq-item');
+
+        // Close all others
+        document.querySelectorAll('.faq-item__btn').forEach(otherBtn => {
+          if (otherBtn !== btn) {
+            otherBtn.setAttribute('aria-expanded', 'false');
+            otherBtn.closest('.faq-item')?.classList.remove('faq-item--open');
+            const otherAnswerId = otherBtn.getAttribute('aria-controls');
+            const otherAnswer = otherAnswerId ? document.getElementById(otherAnswerId) : null;
+            if (otherAnswer) {
+              otherAnswer.style.maxHeight = '0px';
+            }
+          }
+        });
+
+        // Toggle current
+        if (isExpanded) {
+          btn.setAttribute('aria-expanded', 'false');
+          item?.classList.remove('faq-item--open');
+          if (answer) answer.style.maxHeight = '0px';
+        } else {
+          btn.setAttribute('aria-expanded', 'true');
+          item?.classList.add('faq-item--open');
+          if (answer) answer.style.maxHeight = answer.scrollHeight + 'px';
+        }
+      });
+    });
+  }
+
+  document.addEventListener('astro:page-load', setupFAQ);
+  setupFAQ();
+</script>
+
+<style>
+  .faq-section {
+    background: var(--color-surface);
+  }
+
+  .faq-layout {
+    display: grid;
+    grid-template-columns: 1fr 2fr;
+    gap: var(--space-16);
+    align-items: start;
+  }
+
+  /* Left header */
+  .faq-header {
+    position: sticky;
+    top: 100px;
+  }
+
+  .faq-header h2 {
+    font-size: clamp(1.5rem, 2.5vw, 2rem);
+    margin-bottom: var(--space-3);
+  }
+
+  .faq-header p {
+    font-size: var(--font-size-sm);
+    color: var(--color-text-muted);
+    line-height: var(--leading-relaxed);
+    margin-bottom: var(--space-6);
+  }
+
+  .faq-contact-link {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-2);
+    font-size: var(--font-size-sm);
+    font-weight: 600;
+    color: var(--color-accent);
+    text-decoration: none;
+    padding: var(--space-3) var(--space-5);
+    border: 1px solid rgba(220, 38, 38, 0.3);
+    border-radius: var(--radius-sm);
+    background: rgba(220, 38, 38, 0.06);
+    transition: all var(--transition-normal);
+  }
+
+  .faq-contact-link:hover {
+    background: rgba(220, 38, 38, 0.15);
+    border-color: var(--color-accent);
+    transform: translateY(-1px);
+  }
+
+  /* Accordion */
+  .faq-accordion {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+  }
+
+  .faq-item {
+    border-bottom: 1px solid var(--color-border);
+  }
+
+  .faq-item:first-child {
+    border-top: 1px solid var(--color-border);
+  }
+
+  .faq-item__btn {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    gap: var(--space-4);
+    padding: var(--space-5) 0;
+    background: transparent;
+    border: none;
+    cursor: pointer;
+    text-align: left;
+    font-family: inherit;
+    transition: all var(--transition-fast);
+  }
+
+  .faq-item__btn:hover .faq-item__question {
+    color: var(--color-accent-light);
+  }
+
+  .faq-item__num {
+    font-size: var(--font-size-xs);
+    font-weight: 800;
+    color: var(--color-accent);
+    background: rgba(220, 38, 38, 0.1);
+    min-width: 32px;
+    height: 32px;
+    border-radius: var(--radius-sm);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    letter-spacing: 0.05em;
+    transition: background var(--transition-normal);
+  }
+
+  .faq-item--open .faq-item__num {
+    background: var(--gradient-card);
+    color: #F9FAFB;
+  }
+
+  .faq-item__question {
+    flex: 1;
+    font-size: var(--font-size-base);
+    font-weight: 600;
+    color: var(--color-text);
+    line-height: var(--leading-snug);
+    transition: color var(--transition-fast);
+  }
+
+  .faq-item__icon {
+    flex-shrink: 0;
+    color: var(--color-text-light);
+    transition: transform var(--transition-normal);
+  }
+
+  .faq-item--open .faq-item__icon {
+    transform: rotate(180deg);
+    color: var(--color-accent);
+  }
+
+  .faq-item__answer {
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  .faq-item__answer-inner {
+    padding-bottom: var(--space-5);
+    padding-left: calc(32px + var(--space-4));
+  }
+
+  .faq-item__answer-inner p {
+    font-size: var(--font-size-sm);
+    color: var(--color-text-muted);
+    line-height: var(--leading-relaxed);
+  }
+
+  @media (max-width: 900px) {
+    .faq-layout { grid-template-columns: 1fr; gap: var(--space-10); }
+    .faq-header { position: static; }
+  }
+
+  @media (max-width: 576px) {
+    .faq-item__answer-inner { padding-left: 0; }
+  }
+</style>

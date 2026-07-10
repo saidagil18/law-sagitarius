@@ -1,0 +1,212 @@
+---
+import MainLayout from '../layouts/MainLayout.astro';
+import TeamCard from '../components/TeamCard.astro';
+import Button from '../components/Button.astro';
+import { teamMembers } from '../data/team';
+---
+
+<MainLayout
+  title="Tim Pengacara"
+  description="Kenali tim pengacara profesional Law Sagitarius. 8 pengacara berpengalaman dengan spesialisasi di berbagai bidang hukum, siap mendampingi setiap perkara Anda."
+>
+  <!-- Page Hero -->
+  <section class="page-hero" aria-labelledby="team-hero-heading">
+    <div class="page-hero__bg" aria-hidden="true"></div>
+    <div class="container">
+      <nav class="breadcrumb" aria-label="Breadcrumb">
+        <a href="/" class="breadcrumb__link">Beranda</a>
+        <span class="breadcrumb__sep" aria-hidden="true">/</span>
+        <span class="breadcrumb__current" aria-current="page">Tim Kami</span>
+      </nav>
+      <div class="page-hero__content">
+        <div class="section-label page-hero__label">
+          <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M15 19.128a9.38 9.38 0 002.625.372 9.337 9.337 0 004.121-.952 4.125 4.125 0 00-7.533-2.493M15 19.128v-.003c0-1.113-.285-2.16-.786-3.07M15 19.128v.106A12.318 12.318 0 018.624 21c-2.331 0-4.512-.645-6.374-1.766l-.001-.109a6.375 6.375 0 0111.964-3.07M12 6.375a3.375 3.375 0 11-6.75 0 3.375 3.375 0 016.75 0zm8.25 2.25a2.625 2.625 0 11-5.25 0 2.625 2.625 0 015.25 0z" />
+          </svg>
+          Tim Pengacara Kami
+        </div>
+        <h1 id="team-hero-heading">Dibalik Setiap Perkara,<br /><span class="gradient-text">Ada Tim yang Berdedikasi</span></h1>
+        <p>Kami terdiri dari 8 pengacara berpengalaman dengan latar belakang spesialisasi yang beragam, bersatu dalam satu visi: menghadirkan keadilan dan kepastian hukum untuk Anda.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Team Grid -->
+  <section class="section team-section" aria-labelledby="team-grid-heading">
+    <div class="container">
+      <div class="section-heading text-center">
+        <h2 id="team-grid-heading">Para Ahli di <span class="gradient-text">Balik Keberhasilan Anda</span></h2>
+        <div class="divider center" aria-hidden="true"></div>
+        <p>Setiap anggota tim kami adalah spesialis di bidangnya, dengan rekam jejak yang terbukti dan komitmen penuh terhadap kepentingan klien.</p>
+      </div>
+
+      <div class="team-grid" role="list">
+        {teamMembers.map(member => (
+          <div role="listitem">
+            <TeamCard member={member} />
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- Join Team Banner -->
+  <section class="section section--muted join-section" aria-labelledby="join-heading">
+    <div class="container">
+      <div class="join-inner">
+        <div class="join-icon" aria-hidden="true">
+          <svg width="32" height="32" fill="none" stroke="#F9FAFB" stroke-width="1.5" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M19 7.5v3m0 0v3m0-3h3m-3 0h-3m-2.25-4.125a3.375 3.375 0 11-6.75 0 3.375 3.375 0 016.75 0zM4 19.235v-.11a6.375 6.375 0 0112.75 0v.109A12.318 12.318 0 018.624 21c-2.331 0-4.512-.645-6.374-1.766z" />
+          </svg>
+        </div>
+        <div class="join-content">
+          <h2 id="join-heading">Tertarik Bergabung dengan Tim Kami?</h2>
+          <p>Kami selalu terbuka untuk individu berdedikasi dan bertalenta yang ingin berkontribusi dalam menghadirkan keadilan. Kirimkan lamaran Anda.</p>
+        </div>
+        <Button href="/contact" variant="primary" size="lg" id="join-team-button">
+          Hubungi Kami
+        </Button>
+      </div>
+    </div>
+  </section>
+</MainLayout>
+
+<style>
+  /* Page Hero */
+  .page-hero {
+    position: relative;
+    background: var(--gradient-main);
+    padding-top: 120px;
+    padding-bottom: var(--space-20);
+    overflow: hidden;
+  }
+
+  .page-hero__bg {
+    position: absolute;
+    inset: 0;
+    background-image:
+      linear-gradient(rgba(255,255,255,0.03) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255,255,255,0.03) 1px, transparent 1px);
+    background-size: 60px 60px;
+  }
+
+  .breadcrumb {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+    font-size: var(--font-size-sm);
+    margin-bottom: var(--space-8);
+    position: relative;
+  }
+
+  .breadcrumb__link { color: rgba(255,255,255,0.6); text-decoration: none; transition: color var(--transition-fast); }
+  .breadcrumb__link:hover { color: #F9FAFB; }
+  .breadcrumb__sep { color: rgba(255,255,255,0.3); }
+  .breadcrumb__current { color: rgba(255,255,255,0.9); }
+
+  .page-hero__content {
+    position: relative;
+    max-width: 700px;
+  }
+
+  .page-hero__label {
+    color: rgba(255,255,255,0.9);
+    background: rgba(255,255,255,0.15);
+    border: 1px solid rgba(255,255,255,0.2);
+    margin-bottom: var(--space-6);
+  }
+
+  .page-hero__content h1 {
+    color: #F9FAFB;
+    margin-bottom: var(--space-5);
+    font-size: clamp(2rem, 4vw, 3.5rem);
+  }
+
+  .page-hero__content p {
+    color: rgba(255,255,255,0.75);
+    font-size: var(--font-size-lg);
+    max-width: 600px;
+  }
+
+  /* Team Section */
+  .team-section { background: var(--color-surface); }
+
+  .team-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: var(--space-6);
+    margin-top: var(--space-12);
+  }
+
+  /* Join Section */
+  .join-inner {
+    display: flex;
+    align-items: center;
+    gap: var(--space-6);
+    background: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-2xl);
+    padding: var(--space-8) var(--space-10);
+    box-shadow: var(--shadow-lg);
+  }
+
+  .join-icon {
+    width: 72px;
+    height: 72px;
+    background: var(--gradient-card);
+    border-radius: var(--radius-xl);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+
+  .join-content {
+    flex: 1;
+  }
+
+  .join-content h2 {
+    font-size: var(--font-size-2xl);
+    margin-bottom: var(--space-2);
+  }
+
+  .join-content p {
+    font-size: var(--font-size-sm);
+    color: var(--color-text-muted);
+    max-width: 500px;
+  }
+
+  /* Responsive */
+  @media (max-width: 1280px) {
+    .team-grid {
+      grid-template-columns: repeat(3, 1fr);
+    }
+  }
+
+  @media (max-width: 900px) {
+    .team-grid {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+
+  @media (max-width: 768px) {
+    .join-inner {
+      flex-direction: column;
+      text-align: center;
+    }
+
+    .join-content p {
+      max-width: 100%;
+    }
+
+    :global(.join-inner .btn) {
+      width: 100%;
+    }
+  }
+
+  @media (max-width: 480px) {
+    .team-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

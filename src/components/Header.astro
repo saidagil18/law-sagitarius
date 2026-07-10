@@ -1,0 +1,443 @@
+---
+// Navigasi Hibrida: Menggunakan hash untuk halaman Beranda agar bisa smooth scroll
+const navLinks = [
+  { label: 'Beranda', href: '/' },
+  { label: 'Tentang Kami', href: '/#about' },
+  { label: 'Bidang Hukum', href: '/#practice-areas' },
+  { label: 'Tim Kami', href: '/#team' },
+  { label: 'Konsultasi AI', href: '/contact' },
+];
+
+const currentPath = Astro.url.pathname;
+---
+
+<header class="header" id="site-header">
+  <div class="container">
+    <nav class="nav" aria-label="Navigasi utama">
+      <!-- Logo -->
+      <a href="/" class="logo" aria-label="Law Sagitarius - Kembali ke Beranda">
+        <div class="logo__icon" aria-hidden="true">
+          <svg width="32" height="32" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <rect width="32" height="32" rx="8" fill="url(#logo-bg-gradient)"/>
+            <!-- Vertical Arrow -->
+            <path d="M16 25V6" stroke="url(#logo-gold-gradient)" stroke-width="2" stroke-linecap="round"/>
+            <path d="M12 10L16 6L20 10" stroke="url(#logo-gold-gradient)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            <!-- Crossbeam -->
+            <path d="M7 13.5L16 11.5L25 13.5" stroke="url(#logo-gold-gradient)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            <!-- Left Pan and Strings -->
+            <path d="M7 13.5L4 21" stroke="url(#logo-gold-gradient)" stroke-width="1.25" stroke-linecap="round"/>
+            <path d="M7 13.5L10 21" stroke="url(#logo-gold-gradient)" stroke-width="1.25" stroke-linecap="round"/>
+            <path d="M3 21Q7 24 11 21" stroke="url(#logo-gold-gradient)" stroke-width="1.75" stroke-linecap="round"/>
+            <!-- Right Pan and Strings -->
+            <path d="M25 13.5L22 21" stroke="url(#logo-gold-gradient)" stroke-width="1.25" stroke-linecap="round"/>
+            <path d="M25 13.5L28 21" stroke="url(#logo-gold-gradient)" stroke-width="1.25" stroke-linecap="round"/>
+            <path d="M21 21Q25 24 29 21" stroke="url(#logo-gold-gradient)" stroke-width="1.75" stroke-linecap="round"/>
+            <!-- Pedestal Base -->
+            <path d="M12 25H20" stroke="url(#logo-gold-gradient)" stroke-width="1.5" stroke-linecap="round"/>
+            <path d="M10 26.5H22" stroke="url(#logo-gold-gradient)" stroke-width="1.5" stroke-linecap="round"/>
+            <defs>
+              <linearGradient id="logo-bg-gradient" x1="0" y1="0" x2="32" y2="32" gradientUnits="userSpaceOnUse">
+                <stop stop-color="#0A1128"/>
+                <stop offset="1" stop-color="#1C2541"/>
+              </linearGradient>
+              <linearGradient id="logo-gold-gradient" x1="4" y1="6" x2="28" y2="26" gradientUnits="userSpaceOnUse">
+                <stop stop-color="#F59E0B"/>
+                <stop offset="0.5" stop-color="#FDE047"/>
+                <stop offset="1" stop-color="#D97706"/>
+              </linearGradient>
+            </defs>
+          </svg>
+        </div>
+        <div class="logo__text">
+          <span class="logo__name">Law <span class="logo__name-highlight">Sagitarius</span></span>
+          <span class="logo__sub">Konsultan Hukum</span>
+        </div>
+      </a>
+
+      <!-- Desktop Nav -->
+      <ul class="nav__links" role="list">
+        {navLinks.map((link) => {
+          const isActive = currentPath === link.href || (link.href !== '/' && !link.href.startsWith('/#') && currentPath.startsWith(link.href));
+          return (
+            <li>
+              <a
+                href={link.href}
+                class:list={['nav__link', { 'nav__link--active': isActive }]}
+              >
+                {link.label}
+              </a>
+            </li>
+          );
+        })}
+      </ul>
+
+      <!-- CTA Button with Pulsing Dot & AI Online 24/7 Badge -->
+      <a href="/contact" class="btn btn--primary nav__cta" id="nav-cta-button">
+        <span class="live-dot" aria-hidden="true"></span>
+        <span>Konsultasi AI</span>
+        <span class="live-badge">Online 24/7</span>
+      </a>
+
+      <!-- Mobile Toggle -->
+      <button
+        class="nav__toggle"
+        id="nav-toggle"
+        aria-label="Buka menu navigasi"
+        aria-expanded="false"
+        aria-controls="mobile-menu"
+      >
+        <span class="nav__toggle-line"></span>
+        <span class="nav__toggle-line"></span>
+        <span class="nav__toggle-line"></span>
+      </button>
+    </nav>
+  </div>
+
+  <!-- Mobile Menu -->
+  <div class="mobile-menu" id="mobile-menu" aria-hidden="true">
+    <ul class="mobile-menu__links" role="list">
+      {navLinks.map((link) => {
+        const isActive = currentPath === link.href;
+        return (
+          <li>
+            <a
+              href={link.href}
+              class:list={['mobile-menu__link', { 'mobile-menu__link--active': isActive }]}
+            >
+              {link.label}
+            </a>
+          </li>
+        );
+      })}
+    </ul>
+    <a href="/contact" class="btn btn--primary mobile-menu__cta" id="mobile-cta-button">
+      <span class="live-dot" aria-hidden="true"></span>
+      <span>Konsultasi AI</span>
+      <span class="live-badge">Online 24/7</span>
+    </a>
+  </div>
+</header>
+
+<style>
+  /* ── Header ──────────────────────────────────────────────── */
+  .header {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 100;
+    transition: background var(--transition-normal), box-shadow var(--transition-normal), backdrop-filter var(--transition-normal);
+    padding-block: 1rem;
+    background: transparent;
+  }
+
+  .header.scrolled {
+    background: rgba(18, 18, 18, 0.85);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    box-shadow: 0 4px 30px rgba(0, 0, 0, 0.4);
+    border-bottom: 1px solid var(--color-border);
+    padding-block: 0.75rem;
+  }
+
+  /* ── Nav ─────────────────────────────────────────────────── */
+  .nav {
+    display: flex;
+    align-items: center;
+    gap: var(--space-8);
+  }
+
+  /* ── Logo ────────────────────────────────────────────────── */
+  .logo {
+    display: flex;
+    align-items: center;
+    gap: var(--space-3);
+    flex-shrink: 0;
+    text-decoration: none;
+  }
+
+  .logo__icon {
+    flex-shrink: 0;
+    transition: transform var(--transition-normal);
+  }
+
+  .logo:hover .logo__icon {
+    transform: rotate(-5deg) scale(1.05);
+  }
+
+  .logo__text {
+    display: flex;
+    flex-direction: column;
+    line-height: 1.1;
+  }
+
+  .logo__name {
+    font-size: var(--font-size-md);
+    font-weight: 800;
+    color: #F9FAFB;
+    letter-spacing: -0.02em;
+  }
+
+  .logo__name-highlight {
+    color: var(--color-accent-light);
+  }
+
+  .logo__sub {
+    font-size: 10px;
+    font-weight: 500;
+    color: var(--color-text-light);
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+  }
+
+  /* ── Nav Links ───────────────────────────────────────────── */
+  .nav__links {
+    display: flex;
+    align-items: center;
+    gap: var(--space-1);
+    margin-left: auto;
+  }
+
+  .nav__link {
+    font-size: var(--font-size-sm);
+    font-weight: 500;
+    color: var(--color-text-muted);
+    padding: var(--space-2) var(--space-3);
+    border-radius: var(--radius-sm);
+    transition: color var(--transition-fast), background var(--transition-fast);
+    position: relative;
+  }
+
+  .nav__link::after {
+    content: '';
+    position: absolute;
+    bottom: 2px;
+    left: 50%;
+    transform: translateX(-50%) scaleX(0);
+    width: 70%;
+    height: 2px;
+    background: var(--gradient-card);
+    border-radius: var(--radius-full);
+    transition: transform var(--transition-normal);
+  }
+
+  .nav__link:hover {
+    color: #F9FAFB;
+    background: rgba(255, 255, 255, 0.05);
+  }
+
+  .nav__link--active {
+    color: var(--color-accent-light);
+    font-weight: 600;
+  }
+
+  .nav__link--active::after {
+    transform: translateX(-50%) scaleX(1);
+  }
+
+  /* ── CTA ─────────────────────────────────────────────────── */
+  .nav__cta {
+    flex-shrink: 0;
+    font-size: var(--font-size-sm);
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  /* ── Toggle ──────────────────────────────────────────────── */
+  .nav__toggle {
+    display: none;
+    flex-direction: column;
+    gap: 5px;
+    padding: var(--space-2);
+    margin-left: auto;
+    border-radius: var(--radius-sm);
+    cursor: pointer;
+    transition: background var(--transition-fast);
+  }
+
+  .nav__toggle:hover {
+    background: rgba(255, 255, 255, 0.05);
+  }
+
+  .nav__toggle-line {
+    display: block;
+    width: 22px;
+    height: 2px;
+    background: #F9FAFB;
+    border-radius: var(--radius-full);
+    transition: transform var(--transition-normal), opacity var(--transition-normal), width var(--transition-normal);
+  }
+
+  .nav__toggle.open .nav__toggle-line:nth-child(1) {
+    transform: translateY(7px) rotate(45deg);
+  }
+  .nav__toggle.open .nav__toggle-line:nth-child(2) {
+    opacity: 0;
+    width: 0;
+  }
+  .nav__toggle.open .nav__toggle-line:nth-child(3) {
+    transform: translateY(-7px) rotate(-45deg);
+  }
+
+  /* ── Mobile Menu ─────────────────────────────────────────── */
+  .mobile-menu {
+    display: none;
+    flex-direction: column;
+    gap: var(--space-2);
+    padding: var(--space-4) var(--container-pad) var(--space-6);
+    background: rgba(18, 18, 18, 0.98);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border-top: 1px solid var(--color-border);
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height var(--transition-slow), padding var(--transition-normal);
+  }
+
+  .mobile-menu.open {
+    max-height: 500px;
+  }
+
+  .mobile-menu__links {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-1);
+  }
+
+  .mobile-menu__link {
+    display: block;
+    font-size: var(--font-size-base);
+    font-weight: 500;
+    color: var(--color-text-muted);
+    padding: var(--space-3) var(--space-4);
+    border-radius: var(--radius-md);
+    transition: color var(--transition-fast), background var(--transition-fast);
+  }
+
+  .mobile-menu__link:hover,
+  .mobile-menu__link--active {
+    color: #F9FAFB;
+    background: rgba(255, 255, 255, 0.05);
+  }
+
+  .mobile-menu__link--active {
+    color: var(--color-accent-light);
+  }
+
+  .mobile-menu__cta {
+    margin-top: var(--space-2);
+    text-align: center;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+  }
+
+  /* ── Responsive ──────────────────────────────────────────── */
+  @media (max-width: 900px) {
+    .nav__links,
+    .nav__cta {
+      display: none;
+    }
+
+    .nav__toggle {
+      display: flex;
+    }
+
+    .mobile-menu {
+      display: flex;
+    }
+  }
+
+  /* ── Btn (global reuse dalam header) ─────────────────────── */
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--space-2);
+    padding: 0.625rem 1.375rem;
+    font-size: var(--font-size-sm);
+    font-weight: 600;
+    border-radius: var(--radius-sm);
+    cursor: pointer;
+    transition: all var(--transition-normal);
+    text-decoration: none;
+    white-space: nowrap;
+    border: 2px solid transparent;
+  }
+
+  .btn--primary {
+    background: var(--gradient-card);
+    color: #F9FAFB;
+    box-shadow: 0 4px 16px rgba(220, 38, 38, 0.25);
+  }
+
+  .btn--primary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 24px rgba(220, 38, 38, 0.4);
+  }
+</style>
+
+<script>
+  function setupHeader() {
+    const header = document.getElementById('site-header');
+    const toggle = document.getElementById('nav-toggle');
+    const mobileMenu = document.getElementById('mobile-menu');
+
+    // Scroll effect
+    window.addEventListener('scroll', () => {
+      if (window.scrollY > 20) {
+        header?.classList.add('scrolled');
+      } else {
+        header?.classList.remove('scrolled');
+      }
+    }, { passive: true });
+
+    // Mobile toggle
+    toggle?.addEventListener('click', () => {
+      const isOpen = toggle.classList.toggle('open');
+      mobileMenu?.classList.toggle('open', isOpen);
+      toggle.setAttribute('aria-expanded', String(isOpen));
+      mobileMenu?.setAttribute('aria-hidden', String(!isOpen));
+    });
+
+    // Close on link click
+    mobileMenu?.querySelectorAll('a').forEach(link => {
+      link.addEventListener('click', () => {
+        toggle?.classList.remove('open');
+        mobileMenu?.classList.remove('open');
+        toggle?.setAttribute('aria-expanded', 'false');
+        mobileMenu?.setAttribute('aria-hidden', 'true');
+      });
+    });
+
+    // Smooth scroll for hashing
+    document.querySelectorAll('a[href^="/#"]').forEach(anchor => {
+      anchor.addEventListener('click', function(e) {
+        if (window.location.pathname === '/') {
+          const href = this.getAttribute('href');
+          if (!href) return;
+          
+          const targetId = href.substring(2); // remove "/#"
+          const targetEl = document.getElementById(targetId);
+          
+          if (targetEl) {
+            e.preventDefault();
+            const headerOffset = 90;
+            const elementPosition = targetEl.getBoundingClientRect().top;
+            const offsetPosition = elementPosition + window.pageYOffset - headerOffset;
+            
+            window.scrollTo({
+              top: offsetPosition,
+              behavior: 'smooth'
+            });
+          }
+        }
+      });
+    });
+  }
+
+  document.addEventListener('astro:page-load', setupHeader);
+  setupHeader();
+</script>

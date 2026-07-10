@@ -1,0 +1,289 @@
+---
+import type { TeamMember } from '../data/team';
+
+export interface Props {
+  member: TeamMember;
+}
+
+const { member } = Astro.props;
+---
+
+<article class="team-card" aria-labelledby={`member-${member.id}-name`}>
+  <!-- Avatar -->
+  <div class="team-card__avatar-wrap" aria-hidden="true">
+    <div
+      class="team-card__avatar"
+      style={`background: linear-gradient(135deg, ${member.gradientFrom}, ${member.gradientTo})`}
+      aria-label={`Foto ${member.name}`}
+    >
+      <span class="team-card__initials">{member.initials}</span>
+    </div>
+    <!-- Decorative ring -->
+    <div class="team-card__ring" style={`border-color: ${member.gradientTo}`} aria-hidden="true"></div>
+  </div>
+
+  <!-- Content -->
+  <div class="team-card__content">
+    <div class="team-card__meta">
+      <h3 class="team-card__name" id={`member-${member.id}-name`}>{member.name}</h3>
+      <p class="team-card__title">{member.title}</p>
+    </div>
+
+    <!-- Specializations -->
+    <div class="team-card__tags" role="list" aria-label="Spesialisasi">
+      {member.specialization.map(spec => (
+        <span class="badge badge--primary" role="listitem">{spec}</span>
+      ))}
+    </div>
+
+    <!-- Bio -->
+    <div class="team-card__bio">
+      {member.bio.split('\n\n').map(block => {
+        if (block.startsWith('**Fokus & Keahlian Utama:**')) {
+          const lines = block.split('\n');
+          return (
+            <div class="team-card__bio-section">
+              <strong class="team-card__bio-title">{lines[0].replace(/\*\*/g, '')}</strong>
+              <ul class="team-card__bio-list">
+                {lines.slice(1).map(line => (
+                  <li>{line.replace(/^\*\s*/, '')}</li>
+                ))}
+              </ul>
+            </div>
+          );
+        }
+        return <p class="team-card__bio-paragraph">{block}</p>;
+      })}
+    </div>
+
+    <!-- Phone (conditional) -->
+    {member.phone && (
+      <a
+        href={`tel:${member.phone.replace(/\s/g, '')}`}
+        class="team-card__phone"
+        aria-label={`Hubungi ${member.name}`}
+        id={`phone-${member.id}`}
+      >
+        <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M2.25 6.75c0 8.284 6.716 15 15 15h2.25a2.25 2.25 0 002.25-2.25v-1.372c0-.516-.351-.966-.852-1.091l-4.423-1.106c-.44-.11-.902.055-1.173.417l-.97 1.293c-.282.376-.769.542-1.21.38a12.035 12.035 0 01-7.143-7.143c-.162-.441.004-.928.38-1.21l1.293-.97c.363-.271.527-.734.417-1.173L6.963 3.102a1.125 1.125 0 00-1.091-.852H4.5A2.25 2.25 0 002.25 4.5v2.25z"/>
+        </svg>
+        {member.phone}
+      </a>
+    )}
+
+    <!-- LinkedIn (conditional) -->
+    {member.linkedIn && (
+      <a
+        href={member.linkedIn}
+        class="team-card__linkedin"
+        target="_blank"
+        rel="noopener noreferrer"
+        aria-label={`LinkedIn ${member.name}`}
+        id={`linkedin-${member.id}`}
+      >
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+          <path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/>
+        </svg>
+        LinkedIn
+      </a>
+    )}
+  </div>
+</article>
+
+<style>
+  .team-card {
+    background: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-xl);
+    padding: var(--space-8);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: var(--space-5);
+    transition: transform var(--transition-normal), box-shadow var(--transition-normal), border-color var(--transition-normal);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .team-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 3px;
+    background: var(--gradient-card);
+    opacity: 0;
+    transition: opacity var(--transition-normal);
+  }
+
+  .team-card:hover {
+    transform: translateY(-8px);
+    box-shadow: var(--shadow-card-hover);
+    border-color: var(--color-accent-light);
+  }
+
+  .team-card:hover::before {
+    opacity: 1;
+  }
+
+  /* Avatar */
+  .team-card__avatar-wrap {
+    position: relative;
+    width: 96px;
+    height: 96px;
+    flex-shrink: 0;
+  }
+
+  .team-card__avatar {
+    width: 96px;
+    height: 96px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: var(--shadow-colored);
+  }
+
+  .team-card__initials {
+    font-size: var(--font-size-2xl);
+    font-weight: 800;
+    color: #F9FAFB;
+    letter-spacing: -0.02em;
+    user-select: none;
+  }
+
+  .team-card__ring {
+    position: absolute;
+    inset: -5px;
+    border-radius: 50%;
+    border: 2px solid;
+    opacity: 0.3;
+    transition: opacity var(--transition-normal), inset var(--transition-normal);
+  }
+
+  .team-card:hover .team-card__ring {
+    opacity: 0.6;
+    inset: -8px;
+  }
+
+  /* Content */
+  .team-card__content {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--space-3);
+    width: 100%;
+  }
+
+  .team-card__meta {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-1);
+  }
+
+  .team-card__name {
+    font-size: var(--font-size-lg);
+    font-weight: 700;
+    color: var(--color-text);
+    line-height: 1.3;
+  }
+
+  .team-card__title {
+    font-size: var(--font-size-sm);
+    color: var(--color-accent);
+    font-weight: 500;
+  }
+
+  /* Tags */
+  .team-card__tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2);
+    justify-content: center;
+  }
+
+  /* Bio */
+  .team-card__bio {
+    font-size: var(--font-size-sm);
+    color: var(--color-text-muted);
+    line-height: var(--leading-relaxed);
+    text-align: left;
+    width: 100%;
+  }
+
+  .team-card__bio-paragraph {
+    margin-bottom: var(--space-3);
+  }
+
+  .team-card__bio-section {
+    margin-top: var(--space-3);
+  }
+
+  .team-card__bio-title {
+    display: block;
+    color: #F9FAFB;
+    font-size: var(--font-size-xs);
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    margin-bottom: var(--space-2);
+  }
+
+  .team-card__bio-list {
+    list-style-type: disc;
+    padding-left: var(--space-4);
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-1);
+  }
+
+  .team-card__bio-list li {
+    font-size: 13px;
+    line-height: 1.4;
+    color: var(--color-text-muted);
+  }
+
+  /* Phone */
+  .team-card__phone {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-2);
+    font-size: var(--font-size-xs);
+    font-weight: 600;
+    color: var(--color-text-muted);
+    text-decoration: none;
+    padding: var(--space-2) var(--space-3);
+    border-radius: var(--radius-full);
+    border: 1px solid var(--color-border);
+    transition: all var(--transition-fast);
+  }
+
+  .team-card__phone:hover {
+    color: var(--color-accent-light);
+    border-color: var(--color-accent-light);
+    background: rgba(220, 38, 38, 0.05);
+  }
+
+  /* LinkedIn */
+  .team-card__linkedin {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-2);
+    font-size: var(--font-size-xs);
+    font-weight: 600;
+    color: var(--color-text-muted);
+    text-decoration: none;
+    padding: var(--space-2) var(--space-3);
+    border-radius: var(--radius-full);
+    border: 1px solid var(--color-border);
+    transition: all var(--transition-fast);
+  }
+
+  .team-card__linkedin:hover {
+    color: #0A66C2;
+    border-color: #0A66C2;
+    background: rgba(10, 102, 194, 0.05);
+  }
+</style>

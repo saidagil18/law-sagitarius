@@ -1,0 +1,127 @@
+---
+import MainLayout from '../layouts/MainLayout.astro';
+---
+
+<MainLayout
+  title="Syarat & Ketentuan"
+  description="Syarat dan Ketentuan penggunaan website dan layanan informasi Law Sagitarius."
+>
+  <section class="page-hero" aria-labelledby="terms-hero-heading">
+    <div class="page-hero__bg" aria-hidden="true"></div>
+    <div class="container">
+      <div class="page-hero__content">
+        <h1 id="terms-hero-heading">Syarat & <br /><span class="gradient-text">Ketentuan</span></h1>
+        <p>Terakhir diperbarui: 5 Juli 2026</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section legal-content" aria-labelledby="terms-body-heading">
+    <div class="container">
+      <h2 id="terms-body-heading" class="sr-only">Detail Syarat & Ketentuan</h2>
+      <div class="legal-text">
+        <p>Selamat datang di website resmi <strong>Law Sagitarius</strong> (https://sand-law-firm.vercel.app/). Dengan mengakses dan menggunakan website ini, Anda dianggap telah membaca, memahami, dan menyetujui untuk terikat dengan Syarat & Ketentuan berikut.</p>
+
+        <h3>1. Layanan Informasi & Bukan Nasihat Hukum Final</h3>
+        <p>Website ini, termasuk fitur <strong>Konsultasi AI</strong>, ditujukan murni untuk kepentingan penyediaan informasi hukum awal secara edukatif. Jawaban dan respons yang diberikan oleh sistem AI:</p>
+        <ul>
+          <li><strong>Bukan merupakan nasihat hukum final</strong> yang bersifat resmi.</li>
+          <li>Tidak menggantikan kedudukan atau hubungan hukum resmi antara Anda dengan advokat berlisensi.</li>
+          <li>Tidak boleh dijadikan satu-satunya dasar pengambilan keputusan hukum yang mengikat secara litigasi maupun non-litigasi.</li>
+        </ul>
+        <p>Hubungan resmi Advokat-Klien baru akan tercipta secara sah setelah Anda menandatangani Surat Kuasa Khusus dan Perjanjian Jasa Hukum secara tertulis dengan perwakilan resmi Law Sagitarius.</p>
+
+        <h3>2. Penggunaan Website</h3>
+        <p>Anda setuju untuk menggunakan website ini hanya untuk tujuan yang sah dan tidak melanggar hukum. Anda dilarang untuk:</p>
+        <ul>
+          <li>Menyalahgunakan fitur Konsultasi AI dengan memasukkan konten ilegal, fitnah, spam, ancaman, atau ujaran kebencian.</li>
+          <li>Mencoba meretas, mengganggu keamanan, atau memanipulasi kode serta infrastruktur hosting website ini.</li>
+          <li>Menyalin, memperbanyak, atau menyebarkan konten artikel, visual, dan kekayaan intelektual milik Law Sagitarius tanpa izin tertulis.</li>
+        </ul>
+
+        <h3>3. Pembatasan Tanggung Jawab</h3>
+        <p>Law Sagitarius berupaya menyajikan informasi hukum seakurat mungkin. Namun, karena hukum bersifat dinamis dan bervariasi tergantung kasus khusus, kami tidak memberikan jaminan mutlak atas keakuratan instan dari respons AI. Kami tidak bertanggung jawab atas kerugian materiil maupun imateriil yang timbul dari keputusan yang Anda ambil secara sepihak berdasarkan informasi dari website ini tanpa konfirmasi langsung dengan tim pengacara kami.</p>
+
+        <h3>4. Penyelesaian Sengketa</h3>
+        <p>Segala perselisihan yang berkaitan dengan penggunaan website ini akan diselesaikan secara musyawarah untuk mufakat. Apabila musyawarah tidak mencapai mufakat, penyelesaian sengketa akan diserahkan kepada yurisdiksi hukum Pengadilan Negeri Majalengka, Jawa Barat, sebagai wilayah kedudukan hukum utama Law Sagitarius.</p>
+
+        <h3>5. Hubungi Kami</h3>
+        <p>Jika Anda memiliki pertanyaan tentang Syarat & Ketentuan ini, silakan hubungi kami di kantor utama kami di Majalengka atau melalui email: <strong>sand211106@gmail.com</strong>.</p>
+      </div>
+    </div>
+  </section>
+</MainLayout>
+
+<style>
+  .page-hero {
+    position: relative;
+    background: var(--gradient-main);
+    padding-top: 120px;
+    padding-bottom: var(--space-16);
+    overflow: hidden;
+  }
+
+  .page-hero__bg {
+    position: absolute;
+    inset: 0;
+    background-image:
+      linear-gradient(rgba(255,255,255,0.03) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255,255,255,0.03) 1px, transparent 1px);
+    background-size: 60px 60px;
+    pointer-events: none;
+  }
+
+  .page-hero__content {
+    position: relative;
+    max-width: 700px;
+  }
+
+  .page-hero__content h1 {
+    color: #F9FAFB;
+    margin-bottom: var(--space-3);
+    font-size: clamp(2rem, 4vw, 3.5rem);
+  }
+
+  .page-hero__content p {
+    color: rgba(255,255,255,0.5);
+    font-size: var(--font-size-sm);
+  }
+
+  /* Content styles */
+  .legal-content {
+    background: var(--color-surface);
+  }
+
+  .legal-text {
+    max-width: 800px;
+    margin: 0 auto;
+    color: var(--color-text-muted);
+    font-size: var(--font-size-base);
+    line-height: var(--leading-relaxed);
+  }
+
+  .legal-text p {
+    margin-bottom: var(--space-5);
+  }
+
+  .legal-text h3 {
+    font-size: var(--font-size-xl);
+    font-weight: 700;
+    color: var(--color-text);
+    margin-top: var(--space-8);
+    margin-bottom: var(--space-3);
+  }
+
+  .legal-text ul {
+    list-style-type: disc;
+    margin-left: var(--space-6);
+    margin-bottom: var(--space-6);
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2);
+  }
+
+  .legal-text li {
+    font-size: var(--font-size-sm);
+  }
+</style>

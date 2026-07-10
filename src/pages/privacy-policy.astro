@@ -1,0 +1,130 @@
+---
+import MainLayout from '../layouts/MainLayout.astro';
+---
+
+<MainLayout
+  title="Kebijakan Privasi"
+  description="Kebijakan Privasi resmi Law Sagitarius. Pelajari bagaimana kami melindungi data pribadi dan kerahasiaan informasi Anda."
+>
+  <section class="page-hero" aria-labelledby="policy-hero-heading">
+    <div class="page-hero__bg" aria-hidden="true"></div>
+    <div class="container">
+      <div class="page-hero__content">
+        <h1 id="policy-hero-heading">Kebijakan <br /><span class="gradient-text">Privasi</span></h1>
+        <p>Terakhir diperbarui: 5 Juli 2026</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section legal-content" aria-labelledby="policy-body-heading">
+    <div class="container">
+      <h2 id="policy-body-heading" class="sr-only">Detail Kebijakan Privasi</h2>
+      <div class="legal-text">
+        <p>Di <strong>Law Sagitarius</strong>, kami berkomitmen untuk melindungi informasi pribadi Anda dan menghormati hak privasi Anda sesuai dengan Undang-Undang Perlindungan Data Pribadi (UU PDP) serta aturan kode etik Advokat di Indonesia.</p>
+
+        <h3>1. Informasi yang Kami Kumpulkan</h3>
+        <p>Kami mengumpulkan informasi yang Anda berikan secara sukarela saat mengisi formulir konsultasi, berinteraksi dengan sistem Konsultasi AI, atau menghubungi kami secara langsung melalui WhatsApp atau panggilan telepon. Informasi ini mencakup:</p>
+        <ul>
+          <li>Nama lengkap.</li>
+          <li>Informasi kontak (alamat email, nomor telepon/WhatsApp).</li>
+          <li>Keterangan singkat mengenai permasalahan hukum Anda (untuk keperluan analisis awal).</li>
+        </ul>
+
+        <h3>2. Penggunaan Informasi</h3>
+        <p>Informasi yang kami kumpulkan digunakan secara eksklusif untuk:</p>
+        <ul>
+          <li>Menyediakan layanan informasi awal via Konsultasi AI.</li>
+          <li>Menghubungi Anda kembali terkait permohonan konsultasi langsung yang Anda ajukan.</li>
+          <li>Menganalisis kelayakan penanganan kasus sebelum menyusun kesepakatan jasa hukum resmi.</li>
+          <li>Mematuhi kewajiban hukum yang berlaku di Indonesia.</li>
+        </ul>
+
+        <h3>3. Kerahasiaan Advokat-Klien</h3>
+        <p>Setiap informasi yang berkaitan dengan permasalahan hukum yang Anda sampaikan kepada pengacara kami dilindungi sepenuhnya oleh prinsip kerahasiaan hubungan Advokat-Klien (attorney-client privilege) berdasarkan Undang-Undang No. 18 Tahun 2003 tentang Advokat. Kami menjamin kerahasiaan data tersebut dan tidak akan membagikannya kepada pihak ketiga tanpa izin tertulis dari Anda.</p>
+
+        <h3>4. Penggunaan Asisten Kecerdasan Buatan (AI)</h3>
+        <p>Fitur Konsultasi AI kami dirancang untuk memproses pertanyaan Anda dan memberikan panduan informasi hukum awal secara otomatis. Percakapan Anda dengan AI kami dienkripsi secara aman dan hanya digunakan untuk meningkatkan kualitas sistem respons kami, serta tidak akan dipublikasikan atau diberikan kepada pihak luar.</p>
+
+        <h3>5. Hak-Hak Anda</h3>
+        <p>Anda berhak untuk meminta salinan informasi pribadi Anda yang kami simpan, memperbaruinya, atau meminta kami untuk menghapus seluruh informasi pribadi dan catatan percakapan konsultasi Anda dari sistem kami kapan saja dengan menghubungi kami melalui email: <strong>sand211106@gmail.com</strong>.</p>
+
+        <h3>6. Perubahan Kebijakan</h3>
+        <p>Kami dapat memperbarui Kebijakan Privasi ini dari waktu ke waktu. Setiap perubahan akan diberitahukan dengan memperbarui tanggal "Terakhir diperbarui" di bagian atas halaman ini.</p>
+      </div>
+    </div>
+  </section>
+</MainLayout>
+
+<style>
+  .page-hero {
+    position: relative;
+    background: var(--gradient-main);
+    padding-top: 120px;
+    padding-bottom: var(--space-16);
+    overflow: hidden;
+  }
+
+  .page-hero__bg {
+    position: absolute;
+    inset: 0;
+    background-image:
+      linear-gradient(rgba(255,255,255,0.03) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255,255,255,0.03) 1px, transparent 1px);
+    background-size: 60px 60px;
+    pointer-events: none;
+  }
+
+  .page-hero__content {
+    position: relative;
+    max-width: 700px;
+  }
+
+  .page-hero__content h1 {
+    color: #F9FAFB;
+    margin-bottom: var(--space-3);
+    font-size: clamp(2rem, 4vw, 3.5rem);
+  }
+
+  .page-hero__content p {
+    color: rgba(255,255,255,0.5);
+    font-size: var(--font-size-sm);
+  }
+
+  /* Content styles */
+  .legal-content {
+    background: var(--color-surface);
+  }
+
+  .legal-text {
+    max-width: 800px;
+    margin: 0 auto;
+    color: var(--color-text-muted);
+    font-size: var(--font-size-base);
+    line-height: var(--leading-relaxed);
+  }
+
+  .legal-text p {
+    margin-bottom: var(--space-5);
+  }
+
+  .legal-text h3 {
+    font-size: var(--font-size-xl);
+    font-weight: 700;
+    color: var(--color-text);
+    margin-top: var(--space-8);
+    margin-bottom: var(--space-3);
+  }
+
+  .legal-text ul {
+    list-style-type: disc;
+    margin-left: var(--space-6);
+    margin-bottom: var(--space-6);
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2);
+  }
+
+  .legal-text li {
+    font-size: var(--font-size-sm);
+  }
+</style>

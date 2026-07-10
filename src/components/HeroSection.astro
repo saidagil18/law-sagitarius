@@ -1,0 +1,500 @@
+---
+import Button from './Button.astro';
+---
+
+<section class="hero" aria-label="Hero section">
+  <!-- Background elements -->
+  <div class="hero__bg" aria-hidden="true">
+    <div class="hero__orb hero__orb--1"></div>
+    <div class="hero__orb hero__orb--2"></div>
+    <div class="hero__orb hero__orb--3"></div>
+    <div class="hero__grid"></div>
+  </div>
+
+  <div class="container">
+    <div class="hero__inner">
+      <!-- Content -->
+      <div class="hero__content">
+        <!-- Label chip -->
+        <div class="hero__chip animate-fade-in-up" aria-label="Label firma hukum">
+          <span class="hero__chip-dot" aria-hidden="true"></span>
+          Firma Hukum Profesional & Terpercaya
+        </div>
+
+        <!-- Heading -->
+        <h1 class="hero__heading animate-fade-in-up delay-1">
+          Solusi Hukum yang Tepat,
+          <span class="hero__heading-accent">Perlindungan yang Kuat.</span>
+        </h1>
+
+        <!-- Subheading -->
+        <p class="hero__subheading animate-fade-in-up delay-2">
+          Kami memberikan layanan hukum yang profesional, strategis, dan berorientasi pada hasil untuk individu, perusahaan, maupun institusi. Setiap perkara ditangani dengan integritas, kerahasiaan, dan dedikasi tinggi.
+        </p>
+
+        <!-- CTA Buttons -->
+        <div class="hero__actions animate-fade-in-up delay-3">
+          <Button href="/contact" variant="primary" size="lg" id="hero-cta-primary">
+            <span class="live-dot" aria-hidden="true"></span>
+            <span>Konsultasi AI</span>
+            <span class="live-badge">Online 24/7</span>
+          </Button>
+          <Button href="/practice-areas" variant="outline" size="lg" id="hero-cta-secondary" class="hero__btn-outline">
+            Pelajari Layanan Kami
+            <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3" />
+            </svg>
+          </Button>
+        </div>
+
+        <!-- Trust Indicators -->
+        <div class="hero__trust animate-fade-in-up delay-4">
+          <div class="hero__trust-item">
+            <span class="hero__trust-num">15+</span>
+            <span class="hero__trust-label">Tahun Pengalaman</span>
+          </div>
+          <div class="hero__trust-divider" aria-hidden="true"></div>
+          <div class="hero__trust-item">
+            <span class="hero__trust-num">500+</span>
+            <span class="hero__trust-label">Perkara Ditangani</span>
+          </div>
+          <div class="hero__trust-divider" aria-hidden="true"></div>
+          <div class="hero__trust-item">
+            <span class="hero__trust-num">98%</span>
+            <span class="hero__trust-label">Klien Puas</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Illustration -->
+      <div class="hero__visual animate-float" aria-hidden="true">
+        <!-- Isometric Scale of Justice -->
+        <div class="hero__illustration">
+          <svg viewBox="0 0 400 420" fill="none" xmlns="http://www.w3.org/2000/svg" class="hero__svg" role="img" aria-label="Ilustrasi timbangan keadilan">
+            <!-- Glow behind -->
+            <ellipse cx="200" cy="380" rx="120" ry="20" fill="rgba(124, 58, 237, 0.2)"/>
+
+            <!-- Base platform -->
+            <rect x="140" y="370" width="120" height="16" rx="8" fill="url(#base-grad)"/>
+            <rect x="155" y="360" width="90" height="14" rx="7" fill="url(#base-grad-2)"/>
+
+            <!-- Pole -->
+            <rect x="196" y="120" width="8" height="244" rx="4" fill="url(#pole-grad)"/>
+
+            <!-- Top crossbeam -->
+            <rect x="100" y="118" width="200" height="10" rx="5" fill="url(#beam-grad)"/>
+            <circle cx="200" cy="123" r="10" fill="url(#center-grad)"/>
+            <circle cx="200" cy="123" r="5" fill="#000000" fill-opacity="0.5"/>
+
+            <!-- Left scale chain -->
+            <line x1="110" y1="128" x2="90" y2="220" stroke="url(#chain-grad)" stroke-width="2.5" stroke-dasharray="4 3"/>
+            <!-- Right scale chain -->
+            <line x1="290" y1="128" x2="310" y2="220" stroke="url(#chain-grad)" stroke-width="2.5" stroke-dasharray="4 3"/>
+
+            <!-- Left scale pan -->
+            <ellipse cx="90" cy="226" rx="44" ry="12" fill="url(#pan-left-grad)"/>
+            <path d="M46 226 Q90 242 134 226" fill="url(#pan-left-body)" opacity="0.9"/>
+            <!-- Left pan documents -->
+            <rect x="68" y="210" width="28" height="18" rx="3" fill="#000000" fill-opacity="0.9" transform="rotate(-5 82 219)"/>
+            <rect x="74" y="208" width="28" height="18" rx="3" fill="url(#doc-grad)" transform="rotate(3 88 217)"/>
+            <line x1="77" y1="213" x2="98" y2="213" stroke="rgba(55,48,163,0.4)" stroke-width="1.5"/>
+            <line x1="77" y1="217" x2="98" y2="217" stroke="rgba(55,48,163,0.4)" stroke-width="1.5"/>
+            <line x1="77" y1="221" x2="92" y2="221" stroke="rgba(55,48,163,0.4)" stroke-width="1.5"/>
+
+            <!-- Right scale pan (tilted down slightly - equilibrium visual) -->
+            <ellipse cx="310" cy="222" rx="44" ry="12" fill="url(#pan-right-grad)"/>
+            <path d="M266 222 Q310 238 354 222" fill="url(#pan-right-body)" opacity="0.9"/>
+            <!-- Right pan - gavel -->
+            <rect x="288" y="206" width="44" height="14" rx="7" fill="url(#gavel-head)" transform="rotate(-15 310 213)"/>
+            <rect x="304" y="210" width="6" height="24" rx="3" fill="url(#gavel-handle)" transform="rotate(-15 307 222)"/>
+
+            <!-- Star/sparkle accents -->
+            <circle cx="150" cy="90" r="3" fill="#000000" fill-opacity="0.6"/>
+            <circle cx="260" cy="80" r="2" fill="#000000" fill-opacity="0.4"/>
+            <circle cx="320" cy="160" r="2.5" fill="#000000" fill-opacity="0.5"/>
+            <circle cx="80" cy="180" r="2" fill="#000000" fill-opacity="0.4"/>
+            <circle cx="170" cy="60" r="1.5" fill="#000000" fill-opacity="0.5"/>
+
+            <defs>
+              <linearGradient id="base-grad" x1="140" y1="370" x2="260" y2="386" gradientUnits="userSpaceOnUse">
+                <stop stop-color="#3730A3"/>
+                <stop offset="1" stop-color="#7C3AED"/>
+              </linearGradient>
+              <linearGradient id="base-grad-2" x1="155" y1="360" x2="245" y2="374" gradientUnits="userSpaceOnUse">
+                <stop stop-color="#4F46E5"/>
+                <stop offset="1" stop-color="#9333EA"/>
+              </linearGradient>
+              <linearGradient id="pole-grad" x1="196" y1="120" x2="204" y2="364" gradientUnits="userSpaceOnUse">
+                <stop stop-color="#4F46E5"/>
+                <stop offset="1" stop-color="#7C3AED"/>
+              </linearGradient>
+              <linearGradient id="beam-grad" x1="100" y1="118" x2="300" y2="128" gradientUnits="userSpaceOnUse">
+                <stop stop-color="#6366F1"/>
+                <stop offset="0.5" stop-color="#8B5CF6"/>
+                <stop offset="1" stop-color="#6366F1"/>
+              </linearGradient>
+              <radialGradient id="center-grad" cx="50%" cy="50%" r="50%">
+                <stop stop-color="#A78BFA"/>
+                <stop offset="1" stop-color="#7C3AED"/>
+              </radialGradient>
+              <linearGradient id="chain-grad" x1="0" y1="0" x2="0" y2="1" gradientUnits="objectBoundingBox">
+                <stop stop-color="#A78BFA"/>
+                <stop offset="1" stop-color="#7C3AED"/>
+              </linearGradient>
+              <linearGradient id="pan-left-grad" x1="46" y1="226" x2="134" y2="226" gradientUnits="userSpaceOnUse">
+                <stop stop-color="#4F46E5"/>
+                <stop offset="1" stop-color="#7C3AED"/>
+              </linearGradient>
+              <linearGradient id="pan-left-body" x1="46" y1="226" x2="134" y2="238" gradientUnits="userSpaceOnUse">
+                <stop stop-color="#6366F1" stop-opacity="0.3"/>
+                <stop offset="1" stop-color="#8B5CF6" stop-opacity="0.3"/>
+              </linearGradient>
+              <linearGradient id="pan-right-grad" x1="266" y1="222" x2="354" y2="222" gradientUnits="userSpaceOnUse">
+                <stop stop-color="#7C3AED"/>
+                <stop offset="1" stop-color="#A78BFA"/>
+              </linearGradient>
+              <linearGradient id="pan-right-body" x1="266" y1="222" x2="354" y2="234" gradientUnits="userSpaceOnUse">
+                <stop stop-color="#8B5CF6" stop-opacity="0.3"/>
+                <stop offset="1" stop-color="#A78BFA" stop-opacity="0.3"/>
+              </linearGradient>
+              <linearGradient id="doc-grad" x1="0" y1="0" x2="1" y2="0" gradientUnits="objectBoundingBox">
+                <stop stop-color="#EDE9FE"/>
+                <stop offset="1" stop-color="#DDD6FE"/>
+              </linearGradient>
+              <linearGradient id="gavel-head" x1="0" y1="0" x2="1" y2="0" gradientUnits="objectBoundingBox">
+                <stop stop-color="#3730A3"/>
+                <stop offset="1" stop-color="#7C3AED"/>
+              </linearGradient>
+              <linearGradient id="gavel-handle" x1="0" y1="0" x2="0" y2="1" gradientUnits="objectBoundingBox">
+                <stop stop-color="#4F46E5"/>
+                <stop offset="1" stop-color="#6366F1"/>
+              </linearGradient>
+            </defs>
+          </svg>
+
+          <!-- Floating badge cards -->
+          <div class="hero__badge hero__badge--tl">
+            <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75m-3-7.036A11.959 11.959 0 013.598 6 11.955 11.955 0 003 10c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.31-.21-2.571-.598-3.751h-.152c-3.196 0-6.1-1.248-8.25-3.285z"/></svg>
+            Terpercaya & Berintegritas
+          </div>
+          <div class="hero__badge hero__badge--br">
+            <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M11.48 3.499a.562.562 0 011.04 0l2.125 5.111a.563.563 0 00.475.345l5.518.442c.499.04.701.663.321.988l-4.204 3.602a.563.563 0 00-.182.557l1.285 5.385a.562.562 0 01-.84.61l-4.725-2.885a.563.563 0 00-.586 0L6.982 20.54a.562.562 0 01-.84-.61l1.285-5.386a.562.562 0 00-.182-.557l-4.204-3.602a.562.562 0 01.321-.988l5.518-.442a.563.563 0 00.475-.345L11.48 3.5z"/></svg>
+            500+ Perkara Berhasil
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Bottom wave -->
+  <div class="hero__wave" aria-hidden="true">
+    <svg viewBox="0 0 1440 100" fill="none" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none">
+      <path d="M0 100L60 88C120 76 240 52 360 46.7C480 41.3 600 54.7 720 61.3C840 68 960 68 1080 61.3C1200 54.7 1320 41.3 1380 34.7L1440 28V0H1380C1320 0 1200 0 1080 0C960 0 840 0 720 0C600 0 480 0 360 0C240 0 120 0 60 0H0V100Z" fill="#000000"/>
+    </svg>
+  </div>
+</section>
+
+<style>
+  .hero {
+    position: relative;
+    min-height: 100svh;
+    background: var(--gradient-main);
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    padding-top: 100px;
+  }
+
+  /* Background Orbs */
+  .hero__bg {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    overflow: hidden;
+  }
+
+  .hero__orb {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(80px);
+    opacity: 0.3;
+  }
+
+  .hero__orb--1 {
+    width: 600px;
+    height: 600px;
+    background: #7C3AED;
+    top: -200px;
+    right: -100px;
+  }
+
+  .hero__orb--2 {
+    width: 400px;
+    height: 400px;
+    background: #3730A3;
+    bottom: 100px;
+    left: -100px;
+    opacity: 0.4;
+  }
+
+  .hero__orb--3 {
+    width: 300px;
+    height: 300px;
+    background: #A78BFA;
+    top: 40%;
+    left: 40%;
+    opacity: 0.2;
+  }
+
+  .hero__grid {
+    position: absolute;
+    inset: 0;
+    background-image:
+      linear-gradient(rgba(255,255,255,0.04) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255,255,255,0.04) 1px, transparent 1px);
+    background-size: 60px 60px;
+    mask-image: radial-gradient(ellipse at center, black 30%, transparent 80%);
+  }
+
+  /* Inner layout */
+  .hero__inner {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: var(--space-12);
+    align-items: center;
+    flex: 1;
+    padding-block: var(--space-16) var(--space-20);
+  }
+
+  /* Content */
+  .hero__content {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0;
+  }
+
+  /* Chip */
+  .hero__chip {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-2);
+    background: rgba(255,255,255,0.12);
+    border: 1px solid rgba(255,255,255,0.2);
+    color: rgba(255,255,255,0.9);
+    font-size: var(--font-size-sm);
+    font-weight: 500;
+    padding: var(--space-2) var(--space-4);
+    border-radius: var(--radius-full);
+    margin-bottom: var(--space-6);
+    backdrop-filter: blur(8px);
+    letter-spacing: 0.02em;
+  }
+
+  .hero__chip-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: #4ADE80;
+    flex-shrink: 0;
+    box-shadow: 0 0 0 3px rgba(74, 222, 128, 0.3);
+    animation: pulse-ring 2s ease-out infinite;
+  }
+
+  /* Heading */
+  .hero__heading {
+    font-size: clamp(2.2rem, 4.5vw, 4rem);
+    font-weight: 800;
+    line-height: 1.1;
+    color: #F9FAFB;
+    letter-spacing: -0.03em;
+    margin-bottom: var(--space-6);
+  }
+
+  .hero__heading-accent {
+    display: block;
+    background: linear-gradient(135deg, #A78BFA, #F0ABFC);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+
+  /* Subheading */
+  .hero__subheading {
+    font-size: clamp(1rem, 1.5vw, 1.125rem);
+    color: rgba(255,255,255,0.75);
+    line-height: var(--leading-relaxed);
+    margin-bottom: var(--space-8);
+    max-width: 520px;
+  }
+
+  /* Actions */
+  .hero__actions {
+    display: flex;
+    align-items: center;
+    gap: var(--space-4);
+    flex-wrap: wrap;
+    margin-bottom: var(--space-10);
+  }
+
+  :global(.hero__btn-outline) {
+    color: #F9FAFB !important;
+    border-color: rgba(255,255,255,0.4) !important;
+  }
+
+  :global(.hero__btn-outline:hover) {
+    background: rgba(255,255,255,0.12) !important;
+    border-color: rgba(255,255,255,0.7) !important;
+  }
+
+  /* Trust bar */
+  .hero__trust {
+    display: flex;
+    align-items: center;
+    gap: var(--space-6);
+    padding: var(--space-4) var(--space-6);
+    background: rgba(255,255,255,0.08);
+    border: 1px solid rgba(255,255,255,0.15);
+    border-radius: var(--radius-xl);
+    backdrop-filter: blur(12px);
+  }
+
+  .hero__trust-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+  }
+
+  .hero__trust-num {
+    font-size: var(--font-size-2xl);
+    font-weight: 800;
+    color: #F9FAFB;
+    line-height: 1;
+    letter-spacing: -0.02em;
+  }
+
+  .hero__trust-label {
+    font-size: var(--font-size-xs);
+    color: rgba(255,255,255,0.6);
+    font-weight: 400;
+    margin-top: var(--space-1);
+    white-space: nowrap;
+  }
+
+  .hero__trust-divider {
+    width: 1px;
+    height: 36px;
+    background: rgba(255,255,255,0.2);
+    flex-shrink: 0;
+  }
+
+  /* Visual */
+  .hero__visual {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+  }
+
+  .hero__illustration {
+    position: relative;
+    width: 100%;
+    max-width: 400px;
+  }
+
+  .hero__svg {
+    width: 100%;
+    height: auto;
+    filter: drop-shadow(0 20px 60px rgba(124, 58, 237, 0.4));
+  }
+
+  /* Floating badges */
+  .hero__badge {
+    position: absolute;
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+    background: rgba(255,255,255,0.95);
+    color: var(--color-primary);
+    font-size: var(--font-size-xs);
+    font-weight: 600;
+    padding: var(--space-2) var(--space-3);
+    border-radius: var(--radius-full);
+    box-shadow: 0 8px 32px rgba(55, 48, 163, 0.25);
+    white-space: nowrap;
+    backdrop-filter: blur(8px);
+  }
+
+  .hero__badge svg {
+    flex-shrink: 0;
+    stroke: var(--color-accent);
+  }
+
+  .hero__badge--tl {
+    top: 8%;
+    left: -5%;
+    animation: float 5s ease-in-out infinite;
+    animation-delay: 0.5s;
+  }
+
+  .hero__badge--br {
+    bottom: 16%;
+    right: -5%;
+    animation: float 6s ease-in-out infinite;
+    animation-delay: 1s;
+  }
+
+  /* Wave */
+  .hero__wave {
+    line-height: 0;
+    overflow: hidden;
+    height: 80px;
+    margin-top: auto;
+  }
+
+  .hero__wave svg {
+    width: 100%;
+    height: 100%;
+    display: block;
+  }
+
+  /* Responsive */
+  @media (max-width: 900px) {
+    .hero__inner {
+      grid-template-columns: 1fr;
+      text-align: center;
+      padding-block: var(--space-12) var(--space-8);
+    }
+
+    .hero__content {
+      align-items: center;
+      order: 1;
+    }
+
+    .hero__visual {
+      order: 2;
+      display: none;
+    }
+
+    .hero__subheading {
+      max-width: 100%;
+    }
+
+    .hero__trust {
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+  }
+
+  @media (max-width: 480px) {
+    .hero__actions {
+      flex-direction: column;
+      width: 100%;
+    }
+
+    :global(.hero__actions .btn) {
+      width: 100%;
+    }
+  }
+</style>
